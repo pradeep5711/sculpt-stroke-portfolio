@@ -1,0 +1,1123 @@
+{
+  "spore-king": {
+    "keyColor": "#9a851d",
+    "fillColor": "#e9ca2f",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      -1.2,
+      2.8,
+      5.2
+    ],
+    "fillPosition": [
+      -5,
+      2,
+      4
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": 7,
+    "background": "#0a0a0b",
+    "toneMapping": "aces",
+    "contrast": 1,
+    "saturation": 1,
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0.91,
+    "accentScale": 1.09,
+    "lights": null,
+    "shadow": {
+      "enabled": false,
+      "intensity": 1,
+      "quality": "medium",
+      "softness": 2,
+      "bias": -0.0005,
+      "normalBias": 0.02
+    },
+    "ssao": {
+      "enabled": false,
+      "intensity": 0.75,
+      "radius": 0.15,
+      "quality": "medium"
+    },
+    "bloom": {
+      "enabled": true,
+      "intensity": 0.06,
+      "threshold": 0,
+      "radius": 0.64,
+      "selective": false
+    },
+    "emissiveOverrides": {},
+    "exposure": 0.83,
+    "environment": 0.06,
+    "environmentBlur": 0.04,
+    "key": 3.45,
+    "fill": 0.65,
+    "rim": 0.85,
+    "ambient": 0.01,
+    "accents": [
+      [
+        "#D4AF37",
+        0.16
+      ]
+    ]
+  },
+  "yazhi": {
+    "keyColor": "#b2a624",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      -0.8,
+      6.9,
+      6
+    ],
+    "fillPosition": [
+      -4,
+      -0.3,
+      4.1
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": 32,
+    "background": "#000000",
+    "toneMapping": "aces",
+    "contrast": 1.04,
+    "saturation": 1,
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0.12,
+    "accentScale": 0.39,
+    "lights": [
+      {
+        "id": "light-01",
+        "name": "Light 01",
+        "type": "directional",
+        "enabled": true,
+        "color": "#8a8160",
+        "intensity": 9.25,
+        "position": [
+          2.501,
+          6.9,
+          5.512
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": true
+      },
+      {
+        "id": "light-02",
+        "name": "Light 02",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 0.65,
+        "position": [
+          -1.22,
+          -0.3,
+          5.597
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      },
+      {
+        "id": "light-03",
+        "name": "Light 03",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 0.8,
+        "position": [
+          -0.954,
+          4,
+          -5.3
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      },
+      {
+        "id": "light-04",
+        "name": "Light 04",
+        "type": "point",
+        "enabled": true,
+        "color": "#D4AF37",
+        "intensity": 0.047,
+        "position": [
+          -6.042,
+          3,
+          -2.121
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      }
+    ],
+    "shadow": {
+      "enabled": false,
+      "intensity": 1,
+      "quality": "medium",
+      "softness": 2,
+      "bias": -0.0005,
+      "normalBias": 0.02
+    },
+    "ssao": {
+      "enabled": false,
+      "intensity": 0.75,
+      "radius": 0.15,
+      "quality": "medium"
+    },
+    "bloom": {
+      "enabled": true,
+      "intensity": 0.24,
+      "threshold": 2,
+      "radius": 0.72,
+      "selective": false
+    },
+    "emissiveOverrides": {},
+    "exposure": 0.64,
+    "environment": 0.26,
+    "environmentBlur": 0.06,
+    "key": 9.25,
+    "fill": 0.65,
+    "rim": 0.8,
+    "ambient": 0,
+    "accents": [
+      [
+        "#D4AF37",
+        0.12
+      ]
+    ]
+  },
+  "totem-warden": {
+    "keyColor": "#ffffff",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      -4.2,
+      5.9,
+      1
+    ],
+    "fillPosition": [
+      -5,
+      2,
+      4
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": 0,
+    "background": "#0b0b0f",
+    "toneMapping": "aces",
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0,
+    "accentScale": 1.01,
+    "exposure": 0.53,
+    "environment": 0.17,
+    "environmentBlur": 0.04,
+    "key": 8.25,
+    "fill": 0.6,
+    "rim": 0.8,
+    "ambient": 0.73,
+    "accents": [
+      [
+        "#C17B39",
+        0.1
+      ]
+    ]
+  },
+  "deadpool": {
+    "keyColor": "#f72b2b",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      -9.7,
+      2,
+      1
+    ],
+    "fillPosition": [
+      -5,
+      2,
+      4
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": -16,
+    "background": "#101018",
+    "toneMapping": "aces",
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0,
+    "accentScale": 0.71,
+    "exposure": 0.74,
+    "environment": 0.24,
+    "environmentBlur": 0.08,
+    "key": 8.45,
+    "fill": 0.7,
+    "rim": 0.65,
+    "ambient": 0.55,
+    "accents": [
+      [
+        "#E53935",
+        0.1
+      ]
+    ]
+  },
+  "ronin": {
+    "keyColor": "#ffffff",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      -14.4,
+      -0.3,
+      -1.2
+    ],
+    "fillPosition": [
+      -4.3,
+      -19.9,
+      6.8
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": -23,
+    "background": "#25253c",
+    "toneMapping": "aces",
+    "contrast": 0.96,
+    "saturation": 1,
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0.59,
+    "accentScale": 1.07,
+    "lights": [
+      {
+        "id": "light-01",
+        "name": "Light 01",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 2.95,
+        "position": [
+          -1.191,
+          6.178,
+          -6.731
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": true
+      },
+      {
+        "id": "light-02",
+        "name": "Light 02",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 0.55,
+        "position": [
+          -4.164,
+          5.029,
+          -5.142
+        ],
+        "target": [
+          0,
+          -0.4,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      },
+      {
+        "id": "light-03",
+        "name": "Light 03",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 0.7,
+        "position": [
+          3.795,
+          6.815,
+          -3.821
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      }
+    ],
+    "shadow": {
+      "enabled": false,
+      "intensity": 1,
+      "quality": "medium",
+      "softness": 2,
+      "bias": -0.0005,
+      "normalBias": 0.02
+    },
+    "ssao": {
+      "enabled": false,
+      "intensity": 0.75,
+      "radius": 0.15,
+      "quality": "medium"
+    },
+    "bloom": {
+      "enabled": false,
+      "intensity": 0.6,
+      "threshold": 0.85,
+      "radius": 0.4,
+      "selective": false
+    },
+    "emissiveOverrides": {},
+    "exposure": 0.49,
+    "environment": 0.16,
+    "environmentBlur": 0.04,
+    "key": 4.45,
+    "fill": 2.9,
+    "rim": 0.85,
+    "ambient": 0,
+    "accents": []
+  },
+  "doctor-doom": {
+    "keyColor": "#ffffff",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      4,
+      5,
+      6
+    ],
+    "fillPosition": [
+      -5,
+      2,
+      4
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": 0,
+    "background": "#101018",
+    "toneMapping": "aces",
+    "contrast": 0.99,
+    "saturation": 1.8,
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0.19,
+    "accentScale": 1,
+    "lights": [
+      {
+        "id": "light-01",
+        "name": "Light 01",
+        "type": "directional",
+        "enabled": true,
+        "color": "#334d19",
+        "intensity": 2.2,
+        "position": [
+          4,
+          5,
+          6
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": true
+      },
+      {
+        "id": "light-02",
+        "name": "Light 02",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 0.7,
+        "position": [
+          -2.8,
+          4.159,
+          1.9
+        ],
+        "target": [
+          -0.8,
+          2.2,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      },
+      {
+        "id": "light-03",
+        "name": "Light 03",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 0.85,
+        "position": [
+          2,
+          4.916,
+          -2.973
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      }
+    ],
+    "shadow": {
+      "enabled": false,
+      "intensity": 1,
+      "quality": "medium",
+      "softness": 2,
+      "bias": -0.0005,
+      "normalBias": 0.02
+    },
+    "ssao": {
+      "enabled": false,
+      "intensity": 0.75,
+      "radius": 0.15,
+      "quality": "medium"
+    },
+    "bloom": {
+      "enabled": true,
+      "intensity": 0.5,
+      "threshold": 1.48,
+      "radius": 0.34,
+      "selective": false
+    },
+    "emissiveOverrides": {},
+    "exposure": 0.19,
+    "environment": 0.35,
+    "environmentBlur": 0,
+    "key": 2.2,
+    "fill": 0.7,
+    "rim": 0.85,
+    "ambient": 0.4,
+    "accents": [
+      [
+        "#22A65D",
+        0.12
+      ]
+    ]
+  },
+  "imaginary-model-1": {
+    "keyColor": "#ffffff",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      4,
+      5,
+      6
+    ],
+    "fillPosition": [
+      -5,
+      2,
+      4
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": 0,
+    "background": "#101018",
+    "toneMapping": "aces",
+    "contrast": 0.98,
+    "saturation": 1,
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0,
+    "accentScale": 1,
+    "lights": null,
+    "shadow": {
+      "enabled": false,
+      "intensity": 1,
+      "quality": "medium",
+      "softness": 2,
+      "bias": -0.0005,
+      "normalBias": 0.02
+    },
+    "ssao": {
+      "enabled": false,
+      "intensity": 0.75,
+      "radius": 0.15,
+      "quality": "medium"
+    },
+    "bloom": {
+      "enabled": false,
+      "intensity": 0.6,
+      "threshold": 0.85,
+      "radius": 0.4,
+      "selective": false
+    },
+    "emissiveOverrides": {},
+    "exposure": 0.44,
+    "environment": 0.18,
+    "environmentBlur": 0.04,
+    "key": 2.6,
+    "fill": 0.75,
+    "rim": 0.85,
+    "ambient": 0.16,
+    "accents": []
+  },
+  "faceless-mourner": {
+    "keyColor": "#ffffff",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      4,
+      5,
+      6
+    ],
+    "fillPosition": [
+      -5,
+      2,
+      4
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": 0,
+    "background": "#101018",
+    "toneMapping": "aces",
+    "contrast": 1,
+    "saturation": 1.1,
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0,
+    "accentScale": 1,
+    "lights": [
+      {
+        "id": "light-03",
+        "name": "Light 03",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 0,
+        "position": [
+          2,
+          4,
+          -5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      },
+      {
+        "id": "light-04",
+        "name": "Light 04",
+        "type": "point",
+        "enabled": true,
+        "color": "#8C3434",
+        "intensity": 0.06,
+        "position": [
+          -3.741,
+          2.865,
+          -5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      }
+    ],
+    "shadow": {
+      "enabled": false,
+      "intensity": 1,
+      "quality": "medium",
+      "softness": 2,
+      "bias": -0.0005,
+      "normalBias": 0.02
+    },
+    "ssao": {
+      "enabled": false,
+      "intensity": 0.75,
+      "radius": 0.15,
+      "quality": "medium"
+    },
+    "bloom": {
+      "enabled": true,
+      "intensity": 1.9,
+      "threshold": 0.16,
+      "radius": 0.49,
+      "selective": false
+    },
+    "emissiveOverrides": {},
+    "exposure": 2.35,
+    "environment": 0.07,
+    "environmentBlur": 0.05,
+    "key": 2.1,
+    "fill": 0.6,
+    "rim": 0.85,
+    "ambient": 0.21,
+    "accents": [
+      [
+        "#8C3434",
+        0.06
+      ]
+    ]
+  },
+  "batman": {
+    "keyColor": "#ffffff",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      4,
+      5,
+      6
+    ],
+    "fillPosition": [
+      -5,
+      2,
+      4
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": 0,
+    "background": "#101018",
+    "toneMapping": "aces",
+    "contrast": 1,
+    "saturation": 1,
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0,
+    "accentScale": 1,
+    "lights": [
+      {
+        "id": "light-01",
+        "name": "Light 01",
+        "type": "directional",
+        "enabled": true,
+        "color": "#f3bd2b",
+        "intensity": 2.1,
+        "position": [
+          4,
+          5,
+          6
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": true
+      },
+      {
+        "id": "light-02",
+        "name": "Light 02",
+        "type": "directional",
+        "enabled": true,
+        "color": "#097dae",
+        "intensity": 5,
+        "position": [
+          -5,
+          2,
+          4
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      },
+      {
+        "id": "light-03",
+        "name": "Light 03",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 0.75,
+        "position": [
+          2,
+          4,
+          -5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      },
+      {
+        "id": "light-04",
+        "name": "Light 04",
+        "type": "point",
+        "enabled": true,
+        "color": "#6487AC",
+        "intensity": 0.05,
+        "position": [
+          -4,
+          3,
+          -5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      }
+    ],
+    "shadow": {
+      "enabled": false,
+      "intensity": 1,
+      "quality": "medium",
+      "softness": 2,
+      "bias": -0.0005,
+      "normalBias": 0.02
+    },
+    "ssao": {
+      "enabled": false,
+      "intensity": 0.75,
+      "radius": 0.15,
+      "quality": "medium"
+    },
+    "bloom": {
+      "enabled": false,
+      "intensity": 0.6,
+      "threshold": 0.85,
+      "radius": 0.4,
+      "selective": false
+    },
+    "emissiveOverrides": {},
+    "exposure": 0.76,
+    "environment": 0.08,
+    "environmentBlur": 0.1,
+    "key": 2.1,
+    "fill": 0.75,
+    "rim": 0.75,
+    "ambient": 0.16,
+    "accents": [
+      [
+        "#6487AC",
+        0.05
+      ]
+    ]
+  },
+  "black-panther": {
+    "keyColor": "#ffffff",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      4,
+      5,
+      6
+    ],
+    "fillPosition": [
+      -5,
+      2,
+      4
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": 0,
+    "background": "#1c1c40",
+    "toneMapping": "aces",
+    "contrast": 0.99,
+    "saturation": 1,
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0,
+    "accentScale": 1,
+    "lights": [
+      {
+        "id": "light-01",
+        "name": "Light 01",
+        "type": "directional",
+        "enabled": true,
+        "color": "#6e62a7",
+        "intensity": 2.2,
+        "position": [
+          4,
+          5,
+          6
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": true
+      },
+      {
+        "id": "light-02",
+        "name": "Light 02",
+        "type": "directional",
+        "enabled": true,
+        "color": "#ffffff",
+        "intensity": 0.7,
+        "position": [
+          -5,
+          2,
+          4
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      },
+      {
+        "id": "light-03",
+        "name": "Light 03",
+        "type": "directional",
+        "enabled": true,
+        "color": "#59577f",
+        "intensity": 0.85,
+        "position": [
+          2,
+          4,
+          -5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      },
+      {
+        "id": "light-04",
+        "name": "Light 04",
+        "type": "point",
+        "enabled": true,
+        "color": "#9656DC",
+        "intensity": 0.06,
+        "position": [
+          -4,
+          3,
+          -5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 0,
+        "decay": 2,
+        "angle": 0.6,
+        "penumbra": 0.4,
+        "castShadow": false
+      }
+    ],
+    "shadow": {
+      "enabled": false,
+      "intensity": 1,
+      "quality": "medium",
+      "softness": 2,
+      "bias": -0.0005,
+      "normalBias": 0.02
+    },
+    "ssao": {
+      "enabled": false,
+      "intensity": 0.75,
+      "radius": 0.15,
+      "quality": "medium"
+    },
+    "bloom": {
+      "enabled": false,
+      "intensity": 0.6,
+      "threshold": 0.85,
+      "radius": 0.4,
+      "selective": false
+    },
+    "emissiveOverrides": {},
+    "exposure": 0.97,
+    "environment": 0.09,
+    "environmentBlur": 0.1,
+    "key": 2.2,
+    "fill": 0.7,
+    "rim": 0.85,
+    "ambient": 0.16,
+    "accents": [
+      [
+        "#9656DC",
+        0.06
+      ]
+    ]
+  },
+  "toothless": {
+    "keyColor": "#ffffff",
+    "fillColor": "#ffffff",
+    "rimColor": "#ffffff",
+    "keyPosition": [
+      4,
+      5,
+      6
+    ],
+    "fillPosition": [
+      -5,
+      2,
+      4
+    ],
+    "rimPosition": [
+      2,
+      4,
+      -5
+    ],
+    "rotation": 0,
+    "background": "#162627",
+    "toneMapping": "aces",
+    "contrast": 1,
+    "saturation": 1,
+    "roughness": null,
+    "metalness": null,
+    "shadowIntensity": 0,
+    "accentScale": 1,
+    "lights": null,
+    "shadow": {
+      "enabled": false,
+      "intensity": 1,
+      "quality": "medium",
+      "softness": 2,
+      "bias": -0.0005,
+      "normalBias": 0.02
+    },
+    "ssao": {
+      "enabled": true,
+      "intensity": 0.82,
+      "radius": 0.69,
+      "quality": "medium"
+    },
+    "bloom": {
+      "enabled": false,
+      "intensity": 0.6,
+      "threshold": 0.85,
+      "radius": 0.4,
+      "selective": false
+    },
+    "emissiveOverrides": {},
+    "exposure": 1.4,
+    "environment": 0.11,
+    "environmentBlur": 0.05,
+    "key": 2.5,
+    "fill": 0.8,
+    "rim": 1.15,
+    "ambient": 1.06,
+    "accents": [
+      [
+        "#629DB5",
+        0.08
+      ]
+    ]
+  }
+}

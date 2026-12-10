@@ -1,0 +1,80 @@
+# Netlify custom headers - https://docs.netlify.com/manage/routing/headers/
+# HTML stays revalidated so new hashed bundles are picked up immediately.
+# Hashed assets are immutable; non-hashed artwork/models use short TTL + SWR.
+
+# --- Content-hashed build output -------------------------------------------
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# --- Content-hashed self-hosted fonts (font-<hash>.woff2) -------------------
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# --- Content-hashed responsive artwork derivatives --------------------------
+/artwork-variants/*
+  Cache-Control: public, max-age=31536000, immutable
+/artwork-variants/blender/*
+  Cache-Control: public, max-age=31536000, immutable
+/artwork-variants/digital-drawing/*
+  Cache-Control: public, max-age=31536000, immutable
+/artwork-variants/illustrator-mockups/*
+  Cache-Control: public, max-age=31536000, immutable
+/artwork-variants/photoshop/*
+  Cache-Control: public, max-age=31536000, immutable
+/artwork-variants/unreal-project-x/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# --- Self-hosted Meshopt/Draco decoder runtime ------------------------------
+/decoders/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/decoders/draco/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+# --- Optimized GLBs (large, rarely replaced) --------------------------------
+# Replacing a GLB in place keeps old bytes for up to 30 days in browsers;
+# rename the file or append ?v=<hash> when shipping a new mesh.
+/models/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/models/collection/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/models/*.glb
+  Content-Type: model/gltf-binary
+/models/collection/*.glb
+  Content-Type: model/gltf-binary
+
+# --- Preview/source artwork (non-hashed URLs) -------------------------------
+/artworks/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/blender/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/digital-drawing/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/hero/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/hero/mobile/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/illustrator-mockups/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/photoshop/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/unreal-project-x/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/3d-covers/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Full-resolution originals stay untouched; moderate TTL lets replacements
+# propagate within a week while still avoiding repeat downloads.
+/artworks/blender/originals/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/illustrator-mockups/originals/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/photoshop/originals/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/artworks/unreal-project-x/originals/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# --- HTML: always revalidate ------------------------------------------------
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

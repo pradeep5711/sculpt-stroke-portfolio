@@ -1,0 +1,16 @@
+.blender-creations .works-card-media img,.blender-creations .works-grid-media img{object-fit:contain;filter:none}
+.blender-creations .works-slot-center:hover .works-card-media img{transform:none}
+.blender-creations .works-2d-title span{color:#cba16a}
+.blender-creations .works-carousel-shell{touch-action:pan-y}
+.blender-creations .blender-grid-preview{display:block;width:100%;padding:0;border:0;cursor:pointer;background:#101216}
+.blender-creations .works-card-face[inert]{pointer-events:none}
+.blender-creations .works-counter{font-size:10px}
+.blender-lightbox{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border:0;margin:0;background:#0b0d10}
+.blender-lightbox .drawing-lightbox-content{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:64px 16px 16px}
+.blender-lightbox img{max-width:100%;max-height:calc(100dvh - 130px);width:auto;height:auto;object-fit:contain;filter:none;min-height:0}
+.blender-creations button:focus-visible{outline:2px solid #cba16a;outline-offset:4px}
+
+.works-sanctum .blender-creations .works-slot-center .works-card{animation:blender-card-float 6s ease-in-out infinite;animation-play-state:running}
+@keyframes blender-card-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.works-sanctum[data-inview=false] .blender-creations .works-slot-center .works-card{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.works-sanctum .blender-creations .works-slot-center .works-card{animation:none}}

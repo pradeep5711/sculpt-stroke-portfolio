@@ -1,0 +1,11 @@
+# Deadpool runtime surface correction
+
+The active App imports ModelViewer.jsx, which imports and calls deadpoolSurfaceCorrection.js. Executing the actual Model useMemo code with the project GLTFLoader confirmed one call and 66 suppressed instances. The previous correction is active; it did not establish the cause of all visible artifacts.
+
+Targeted checks found no cyan/white vertex paint in costume meshes 9, 10, 12, 13, 14, 15, 23, 28, 30 and 35, no emissive output, and no nonfinite/zero generated normals in those regions. White eyes are separate and are preserved.
+
+CPU ray projection at the initial camera showed near-coincident costume boundaries collapsing to equal or adjacent 24-bit depth values: mesh pairs 9/35 (8 sampled ties), 10/35 (7), 12/35 (1). These are distinct costume surfaces, not the previously suppressed duplicates. Source-space near/far were approximately 0.03799/69.4057. A CPU projection check reduced equal/adjacent depth samples from 16 to 0 with the corrected clipping (approximately 7.8023/24.633 in source coordinates at that pose). Deadpool-only adaptive clipping allocates depth precision to the enclosing visible bounds and adapts during orbit, pan, zoom and reset. No polygon offsets, recoloring or additional mesh hiding are used.
+
+A separate confirmed material-decoding gap affected active Nomad COLOR_1 morph paint: Three imports COLOR_0 morph colors but omits COLOR_1 PBR deltas. The viewer previously used base roughness/metallic paint even when a layer was enabled. Affected active source meshes include 1 (Cylinder), 14 (Mesh 8 split), 15 (Mesh 8 split 1), 23 (Cylinder), 28 (Mesh), 30 (Mesh split 2), and 35 (Mesh split 3). Roughness discrepancies reached about 0.131. The correction decodes original accessors and applies source layer weights to R/G only. It preserves COLOR_0, position/morph geometry, normals, other material channels and all source files. The runtime copy uses normalized 16-bit paint with <=1/65535 quantization error. Disabled layers contribute zero.
+
+No GPU/browser visual check was performed. These are confirmed depth/PBR pipeline defects; disappearance of every reported cyan-white pixel still requires manual visual verification. No global lighting, Yaazhi handling, studio or other model changes.

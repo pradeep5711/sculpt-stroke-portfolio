@@ -1,0 +1,423 @@
+{
+ "/artworks/blender/canon.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/blender/canon-1600-eaa68f67e0.webp",
+   "480": "/artwork-variants/blender/canon-480-a133277390.webp",
+   "960": "/artwork-variants/blender/canon-960-784f40b52c.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/blender/garden.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/blender/garden-1600-9cbb549b38.webp",
+   "480": "/artwork-variants/blender/garden-480-55364e77cd.webp",
+   "960": "/artwork-variants/blender/garden-960-525087b1f6.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/blender/house1.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/blender/house1-1600-0110228aff.webp",
+   "480": "/artwork-variants/blender/house1-480-db5515cc1d.webp",
+   "960": "/artwork-variants/blender/house1-960-6cc96b97d1.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/blender/kitties.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/blender/kitties-1600-3efca5b5ad.webp",
+   "480": "/artwork-variants/blender/kitties-480-0fac8314ba.webp",
+   "960": "/artwork-variants/blender/kitties-960-774e8b3eb4.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/blender/playstation2.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/blender/playstation2-1600-95896747b3.webp",
+   "480": "/artwork-variants/blender/playstation2-480-8a1d419970.webp",
+   "960": "/artwork-variants/blender/playstation2-960-dd7c02cf0c.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/blender/robot-2.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/blender/robot-2-1600-8de0866538.webp",
+   "480": "/artwork-variants/blender/robot-2-480-63257f3723.webp",
+   "960": "/artwork-variants/blender/robot-2-960-78a0fd55d3.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/blender/videogame.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/blender/videogame-1600-cfba88d912.webp",
+   "480": "/artwork-variants/blender/videogame-480-777a5f221b.webp",
+   "960": "/artwork-variants/blender/videogame-960-dd37d35d53.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/digital-drawing/body anotomy.jpg": {
+  "h": 3584,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/body-anotomy-1600-ed0f198754.webp",
+   "480": "/artwork-variants/digital-drawing/body-anotomy-480-177bd3ba0a.webp",
+   "960": "/artwork-variants/digital-drawing/body-anotomy-960-f9f4284c34.webp"
+  },
+  "w": 3584
+ },
+ "/artworks/digital-drawing/eye sample 2.jpg": {
+  "h": 1549,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/eye-sample-2-1600-64352cf50a.webp",
+   "480": "/artwork-variants/digital-drawing/eye-sample-2-480-f2f8f84145.webp",
+   "960": "/artwork-variants/digital-drawing/eye-sample-2-960-829e16db0d.webp"
+  },
+  "w": 1549
+ },
+ "/artworks/digital-drawing/eye sample 3.jpg": {
+  "h": 1549,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/eye-sample-3-1600-64f367e7f8.webp",
+   "480": "/artwork-variants/digital-drawing/eye-sample-3-480-edde30b104.webp",
+   "960": "/artwork-variants/digital-drawing/eye-sample-3-960-9c706f409d.webp"
+  },
+  "w": 1549
+ },
+ "/artworks/digital-drawing/eye sample 4.jpg": {
+  "h": 1549,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/eye-sample-4-1600-cdf47197e6.webp",
+   "480": "/artwork-variants/digital-drawing/eye-sample-4-480-ccab931ed3.webp",
+   "960": "/artwork-variants/digital-drawing/eye-sample-4-960-4c9fb7563c.webp"
+  },
+  "w": 1549
+ },
+ "/artworks/digital-drawing/eyes sample 1 (20260326113925).jpg": {
+  "h": 1549,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/eyes-sample-1-20260326113925-1600-7237867732.webp",
+   "480": "/artwork-variants/digital-drawing/eyes-sample-1-20260326113925-480-a6b6d7eb8b.webp",
+   "960": "/artwork-variants/digital-drawing/eyes-sample-1-20260326113925-960-01d0b7d174.webp"
+  },
+  "w": 1549
+ },
+ "/artworks/digital-drawing/hair sample 1.jpg": {
+  "h": 3584,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/hair-sample-1-1600-fd35899574.webp",
+   "480": "/artwork-variants/digital-drawing/hair-sample-1-480-ca0a8ee0ed.webp",
+   "960": "/artwork-variants/digital-drawing/hair-sample-1-960-f2433b5387.webp"
+  },
+  "w": 3584
+ },
+ "/artworks/digital-drawing/hand anotomy.jpg": {
+  "h": 3584,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/hand-anotomy-1600-438e01cd7a.webp",
+   "480": "/artwork-variants/digital-drawing/hand-anotomy-480-78a60c6851.webp",
+   "960": "/artwork-variants/digital-drawing/hand-anotomy-960-05f74518b3.webp"
+  },
+  "w": 3584
+ },
+ "/artworks/digital-drawing/hill.jpg": {
+  "h": 894,
+  "variants": {
+   "480": "/artwork-variants/digital-drawing/hill-480-0d442ff21e.webp",
+   "960": "/artwork-variants/digital-drawing/hill-960-423c9875b5.webp"
+  },
+  "w": 1280
+ },
+ "/artworks/digital-drawing/itachi from naruto.jpg": {
+  "h": 2776,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/itachi-from-naruto-1600-afb17c96fa.webp",
+   "480": "/artwork-variants/digital-drawing/itachi-from-naruto-480-a2d383b39a.webp",
+   "960": "/artwork-variants/digital-drawing/itachi-from-naruto-960-aa57c2057f.webp"
+  },
+  "w": 4627
+ },
+ "/artworks/digital-drawing/kyros from one piece.jpg": {
+  "h": 2156,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/kyros-from-one-piece-1600-26ee413d54.webp",
+   "480": "/artwork-variants/digital-drawing/kyros-from-one-piece-480-604e0a1253.webp",
+   "960": "/artwork-variants/digital-drawing/kyros-from-one-piece-960-a6327612ba.webp"
+  },
+  "w": 2152
+ },
+ "/artworks/digital-drawing/mage character color design 2.jpg": {
+  "h": 1549,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/mage-character-color-design-2-1600-5585e0bc49.webp",
+   "480": "/artwork-variants/digital-drawing/mage-character-color-design-2-480-fb2ba735d6.webp",
+   "960": "/artwork-variants/digital-drawing/mage-character-color-design-2-960-76cf65f41d.webp"
+  },
+  "w": 1549
+ },
+ "/artworks/digital-drawing/mage character color design.jpg": {
+  "h": 1549,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/mage-character-color-design-1600-2eed23ad05.webp",
+   "480": "/artwork-variants/digital-drawing/mage-character-color-design-480-b854d174ff.webp",
+   "960": "/artwork-variants/digital-drawing/mage-character-color-design-960-7647c4f379.webp"
+  },
+  "w": 1549
+ },
+ "/artworks/digital-drawing/mage character design.jpg": {
+  "h": 1549,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/mage-character-design-1600-71831db31b.webp",
+   "480": "/artwork-variants/digital-drawing/mage-character-design-480-792b444f78.webp",
+   "960": "/artwork-variants/digital-drawing/mage-character-design-960-9c2798e294.webp"
+  },
+  "w": 1549
+ },
+ "/artworks/digital-drawing/mage character.jpg": {
+  "h": 4627,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/mage-character-1600-f573ba8d32.webp",
+   "480": "/artwork-variants/digital-drawing/mage-character-480-075b687f70.webp",
+   "960": "/artwork-variants/digital-drawing/mage-character-960-3ccf5966b0.webp"
+  },
+  "w": 2776
+ },
+ "/artworks/digital-drawing/mage final design.jpg": {
+  "h": 4289,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/mage-final-design-1600-a29caf8a1c.webp",
+   "480": "/artwork-variants/digital-drawing/mage-final-design-480-8a5850ed3b.webp",
+   "960": "/artwork-variants/digital-drawing/mage-final-design-960-ccfaa832b2.webp"
+  },
+  "w": 2995
+ },
+ "/artworks/digital-drawing/minion.jpg": {
+  "h": 3584,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/minion-1600-1715ed3580.webp",
+   "480": "/artwork-variants/digital-drawing/minion-480-1eabac2356.webp",
+   "960": "/artwork-variants/digital-drawing/minion-960-45100608c8.webp"
+  },
+  "w": 3584
+ },
+ "/artworks/digital-drawing/none.jpg": {
+  "h": 3584,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/none-1600-a34055f828.webp",
+   "480": "/artwork-variants/digital-drawing/none-480-366bde3fbe.webp",
+   "960": "/artwork-variants/digital-drawing/none-960-7dc775647d.webp"
+  },
+  "w": 3584
+ },
+ "/artworks/digital-drawing/reference dawing.jpg": {
+  "h": 3584,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/reference-dawing-1600-09f6cd6cee.webp",
+   "480": "/artwork-variants/digital-drawing/reference-dawing-480-a1f31f72a8.webp",
+   "960": "/artwork-variants/digital-drawing/reference-dawing-960-d3ffd31cc0.webp"
+  },
+  "w": 3584
+ },
+ "/artworks/digital-drawing/sanji.jpg": {
+  "h": 2400,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/sanji-1600-bfc4735794.webp",
+   "480": "/artwork-variants/digital-drawing/sanji-480-65d197db97.webp",
+   "960": "/artwork-variants/digital-drawing/sanji-960-6b54deefec.webp"
+  },
+  "w": 3148
+ },
+ "/artworks/digital-drawing/scenary.jpg": {
+  "h": 894,
+  "variants": {
+   "480": "/artwork-variants/digital-drawing/scenary-480-78850ec0f6.webp",
+   "960": "/artwork-variants/digital-drawing/scenary-960-d13acc401f.webp"
+  },
+  "w": 1280
+ },
+ "/artworks/digital-drawing/snow.jpg": {
+  "h": 4771,
+  "variants": {
+   "1600": "/artwork-variants/digital-drawing/snow-1600-e423fd7d40.webp",
+   "480": "/artwork-variants/digital-drawing/snow-480-0c3d75e50d.webp",
+   "960": "/artwork-variants/digital-drawing/snow-960-9f5a61acd7.webp"
+  },
+  "w": 3618
+ },
+ "/artworks/digital-drawing/zoro.jpg": {
+  "h": 2000,
+  "variants": {
+   "480": "/artwork-variants/digital-drawing/zoro-480-4dfb293b0d.webp",
+   "960": "/artwork-variants/digital-drawing/zoro-960-3d4dbfcac1.webp"
+  },
+  "w": 1200
+ },
+ "/artworks/illustrator-mockups/afford-car-1.webp": {
+  "h": 1301,
+  "variants": {
+   "1600": "/artwork-variants/illustrator-mockups/afford-car-1-1600-650238f1c5.webp",
+   "480": "/artwork-variants/illustrator-mockups/afford-car-1-480-c9e86f82d7.webp",
+   "960": "/artwork-variants/illustrator-mockups/afford-car-1-960-fecb224a04.webp"
+  },
+  "w": 1675
+ },
+ "/artworks/illustrator-mockups/artboard-1.webp": {
+  "h": 936,
+  "variants": {
+   "1600": "/artwork-variants/illustrator-mockups/artboard-1-1600-68d7830a0d.webp",
+   "480": "/artwork-variants/illustrator-mockups/artboard-1-480-a7d9f1cfbd.webp",
+   "960": "/artwork-variants/illustrator-mockups/artboard-1-960-9e3b1e2a36.webp"
+  },
+  "w": 1475
+ },
+ "/artworks/illustrator-mockups/banner-mock.webp": {
+  "h": 626,
+  "variants": {
+   "480": "/artwork-variants/illustrator-mockups/banner-mock-480-b2669c2196.webp"
+  },
+  "w": 471
+ },
+ "/artworks/illustrator-mockups/banner.webp": {
+  "h": 960,
+  "variants": {
+   "1600": "/artwork-variants/illustrator-mockups/banner-1600-562477965b.webp",
+   "480": "/artwork-variants/illustrator-mockups/banner-480-1347fae198.webp",
+   "960": "/artwork-variants/illustrator-mockups/banner-960-eecc57440e.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/illustrator-mockups/car-12.webp": {
+  "h": 1536,
+  "variants": {
+   "480": "/artwork-variants/illustrator-mockups/car-12-480-a212f13741.webp",
+   "960": "/artwork-variants/illustrator-mockups/car-12-960-d3af540f31.webp"
+  },
+  "w": 1024
+ },
+ "/artworks/illustrator-mockups/envelope-back.webp": {
+  "h": 312,
+  "variants": {
+   "480": "/artwork-variants/illustrator-mockups/envelope-back-480-46b9bcc33f.webp"
+  },
+  "w": 625
+ },
+ "/artworks/illustrator-mockups/envelope.webp": {
+  "h": 312,
+  "variants": {
+   "480": "/artwork-variants/illustrator-mockups/envelope-480-4c43d29a67.webp"
+  },
+  "w": 624
+ },
+ "/artworks/illustrator-mockups/letter-head-1.webp": {
+  "h": 842,
+  "variants": {
+   "480": "/artwork-variants/illustrator-mockups/letter-head-1-480-70f53a9a67.webp"
+  },
+  "w": 596
+ },
+ "/artworks/illustrator-mockups/metro-mock.webp": {
+  "h": 360,
+  "variants": {
+   "480": "/artwork-variants/illustrator-mockups/metro-mock-480-7c0187ec65.webp"
+  },
+  "w": 540
+ },
+ "/artworks/illustrator-mockups/standee.webp": {
+  "h": 1920,
+  "variants": {
+   "480": "/artwork-variants/illustrator-mockups/standee-480-8f86770c26.webp",
+   "960": "/artwork-variants/illustrator-mockups/standee-960-f34b5d3aac.webp"
+  },
+  "w": 960
+ },
+ "/artworks/illustrator-mockups/standeee.webp": {
+  "h": 1890,
+  "variants": {
+   "480": "/artwork-variants/illustrator-mockups/standeee-480-f91fde8a5b.webp",
+   "960": "/artwork-variants/illustrator-mockups/standeee-960-dad807f698.webp"
+  },
+  "w": 1417
+ },
+ "/artworks/photoshop/air-freshener-design.webp": {
+  "h": 2000,
+  "variants": {
+   "1600": "/artwork-variants/photoshop/air-freshener-design-1600-15e8f7ee3e.webp",
+   "480": "/artwork-variants/photoshop/air-freshener-design-480-378da6541b.webp",
+   "960": "/artwork-variants/photoshop/air-freshener-design-960-f52c55dbdf.webp"
+  },
+  "w": 1500
+ },
+ "/artworks/photoshop/air-freshener-mockup.webp": {
+  "h": 693,
+  "variants": {
+   "480": "/artwork-variants/photoshop/air-freshener-mockup-480-beda3ab595.webp",
+   "960": "/artwork-variants/photoshop/air-freshener-mockup-960-692e1c6b06.webp"
+  },
+  "w": 1040
+ },
+ "/artworks/photoshop/fictional-book-design.webp": {
+  "h": 2000,
+  "variants": {
+   "1600": "/artwork-variants/photoshop/fictional-book-design-1600-7de54fc9f2.webp",
+   "480": "/artwork-variants/photoshop/fictional-book-design-480-20f3bd7c55.webp",
+   "960": "/artwork-variants/photoshop/fictional-book-design-960-ab7fd44e7a.webp"
+  },
+  "w": 1500
+ },
+ "/artworks/photoshop/fictional-book-mockup.webp": {
+  "h": 1320,
+  "variants": {
+   "480": "/artwork-variants/photoshop/fictional-book-mockup-480-37f33fec09.webp"
+  },
+  "w": 740
+ },
+ "/artworks/photoshop/tyre-design.webp": {
+  "h": 2000,
+  "variants": {
+   "1600": "/artwork-variants/photoshop/tyre-design-1600-4639dfe52e.webp",
+   "480": "/artwork-variants/photoshop/tyre-design-480-76a01f84b6.webp",
+   "960": "/artwork-variants/photoshop/tyre-design-960-a676512129.webp"
+  },
+  "w": 1458
+ },
+ "/artworks/photoshop/tyre-mockup.webp": {
+  "h": 772,
+  "variants": {
+   "480": "/artwork-variants/photoshop/tyre-mockup-480-27226685a9.webp",
+   "960": "/artwork-variants/photoshop/tyre-mockup-960-5907225af6.webp"
+  },
+  "w": 1160
+ },
+ "/artworks/unreal-project-x/ST.0027.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/unreal-project-x/ST.0027-1600-99b7c19804.webp",
+   "480": "/artwork-variants/unreal-project-x/ST.0027-480-f6e331ab8e.webp",
+   "960": "/artwork-variants/unreal-project-x/ST.0027-960-fca701038f.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/unreal-project-x/ST.0188.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/unreal-project-x/ST.0188-1600-6785410d87.webp",
+   "480": "/artwork-variants/unreal-project-x/ST.0188-480-aa74b9f664.webp",
+   "960": "/artwork-variants/unreal-project-x/ST.0188-960-007c0457e6.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/unreal-project-x/ST.0195.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/unreal-project-x/ST.0195-1600-7944c768ff.webp",
+   "480": "/artwork-variants/unreal-project-x/ST.0195-480-74e00861d4.webp",
+   "960": "/artwork-variants/unreal-project-x/ST.0195-960-532c237e59.webp"
+  },
+  "w": 1920
+ }
+}

@@ -1,0 +1,25 @@
+.deadpool-diag{position:fixed;z-index:10019;left:16px;top:116px;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 196px);display:flex;flex-direction:column;background:#14171ef2;color:#e4dfd4;border:1px solid #4fa3b8;border-radius:5px;box-shadow:0 14px 48px #0009;font:12px/1.45 Manrope,Arial,sans-serif;pointer-events:auto;text-align:left}
+.deadpool-diag.collapsed{width:auto;max-height:none}
+.deadpool-diag header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #353b46;gap:10px}
+.deadpool-diag.collapsed header{border-bottom:none}
+.deadpool-diag header strong{font-size:13px;display:block;color:#e8f6fa}
+.deadpool-diag header span{display:block;font-size:10px;color:#8cc7d6}
+.deadpool-diag-body{overflow:auto;overscroll-behavior:contain;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.deadpool-diag-note{margin:0;font-size:11px;color:#b4b8bf;line-height:1.5}
+.deadpool-diag-active{margin:0;font-size:11px;color:#9eb3bd}
+.deadpool-diag-active strong{color:#e8f6fa}
+.deadpool-diag-modes{display:flex;flex-direction:column;gap:6px}
+.deadpool-diag-mode{display:flex;flex-direction:column;gap:2px;text-align:left;padding:7px 9px;border:1px solid #3c4350;background:#1b2029;color:#e4dfd4;border-radius:3px;cursor:pointer;font:inherit}
+.deadpool-diag-mode:hover{border-color:#72bfd2}
+.deadpool-diag-mode[aria-pressed="true"]{border-color:#4fc3dc;background:#18303b;color:#f4fbfe}
+.deadpool-diag-mode small{font-size:10px;color:#9eb3bd}
+.deadpool-diag-section{border-top:1px solid #303642;padding-top:9px;display:flex;flex-direction:column;gap:6px}
+.deadpool-diag-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:600;color:#9ad6e3;text-transform:uppercase;letter-spacing:.04em}
+.deadpool-diag select{width:100%;background:#0c0e13;color:#eee7d9;border:1px solid #4b4d54;padding:6px;border-radius:3px;font:inherit}
+.deadpool-diag-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.deadpool-diag button{border:1px solid #4c5563;background:#232933;color:#eee7d9;padding:5px 8px;font:inherit;border-radius:3px;cursor:pointer}
+.deadpool-diag button:hover:not(:disabled){border-color:#72bfd2}
+.deadpool-diag button:disabled{opacity:.4;cursor:default}
+.deadpool-diag :is(button,select):focus-visible{outline:2px solid #4fc3dc;outline-offset:2px}
+.deadpool-diag-meta{display:flex;flex-direction:column;gap:2px;font-size:10px;color:#9eb3bd;background:#0e1117;border:1px solid #2b313c;border-radius:3px;padding:6px 8px;overflow-wrap:anywhere}
+@media(max-width:520px){.deadpool-diag{left:8px;top:112px;width:calc(100vw - 16px);max-height:calc(100dvh - 180px)}}

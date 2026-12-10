@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Secrets and local environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local Netlify folder
+.netlify
+
+# High-poly backups, pilot optimization artifacts, and historical snapshots
+backups/
+backup-*/
+optimized-pilots/
+stage3-asset-review/
+*.bak
+*backup*
+src/App.before-creature.jsx
+portfolio-stage*.ps1
+model-collection-report.json

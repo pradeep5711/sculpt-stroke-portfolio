@@ -1,0 +1,33 @@
+.mobile-nav-toggle{display:none}
+.collection-loading{min-height:420px;padding:80px 6%;color:#d8d5cc}
+.cinema-static-art{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.cinema-static-art img{position:absolute;bottom:0;height:90%;width:auto;object-fit:contain;object-position:bottom;max-width:none}
+.cinema-static-art .static-textured{left:42%;z-index:3}
+.cinema-static-art .static-wire{left:53%;z-index:2}
+.cinema-static-art .static-ao{left:64%;z-index:1}
+.static-mist{position:absolute;inset:60% -10% -5%;z-index:4;background:radial-gradient(ellipse at 50% 60%,#748a9b55,transparent 65%);animation:mobile-mist 14s ease-in-out infinite alternate}
+@keyframes mobile-mist{to{transform:translateX(6%)}}
+@media(max-width:768px){
+ html,body{overflow-x:clip}
+ main{min-width:0;overflow-wrap:break-word}
+ .navbar .mobile-nav-toggle{display:block;min-width:64px;min-height:44px;background:#14151b;color:#d8d5cc;border:1px solid #748a9b66;padding:10px 16px}
+ .navbar nav{display:none!important;position:absolute;top:100%;left:0;right:0;padding:12px 6%;background:#0b0d10;box-shadow:0 15px 24px #0008;flex-direction:column;gap:0}
+ .navbar nav.mobile-open{display:flex!important}
+ .navbar nav a{display:block;min-height:48px;padding:14px 8px}
+ .navbar .nav-contact{display:none}
+ button,.works-control,.viewer-close,.viewer-reset{min-height:44px;min-width:44px}
+ .cinema-hero-stage{min-height:100svh;min-height:100dvh}
+ .cinema-static-art img{height:64%;bottom:25%;}
+ .cinema-static-art .static-textured{left:-7%}
+ .cinema-static-art .static-wire{left:16%}
+ .cinema-static-art .static-ao{left:39%}
+ .cinema-static-art .static-mist{inset:42% -10% 15%}
+ .cinema-hero-grid{position:relative;margin-top:48svh}
+ .cinema-topline span:last-child{display:none}
+ .cinema-shade{background:linear-gradient(180deg,#08091011 0%,#08091000 28%,#08091055 48%,#080910ed 70%,#080910 100%)}
+ .cinema-grain{display:none}
+ .viewer-guide{max-width:90vw;white-space:normal;text-align:center;font-size:9px}
+ .model-viewer{height:100dvh;touch-action:none}
+ .viewer-status-overlay{touch-action:pan-y}
+}
+@media(prefers-reduced-motion:reduce){.static-mist{animation:none}}

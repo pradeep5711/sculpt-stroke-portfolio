@@ -1,0 +1,3 @@
+.target-viewer-diagnostics{position:absolute;z-index:40;top:70px;left:12px;width:min(420px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:12px;background:#10131bf2;border:1px solid #9d8654;color:#e9e4d8;font:12px/1.5 monospace;touch-action:pan-y}
+.target-viewer-diagnostics summary{cursor:pointer;overflow-wrap:anywhere}
+.target-viewer-diagnostics ol{padding-left:20px}.target-viewer-diagnostics pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px}.diagnostic-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.diagnostic-actions button{min-height:44px;padding:8px;background:#252b33;color:#eee4d1;border:1px solid #9d8654}.target-viewer-diagnostics p{font:11px/1.5 monospace;color:inherit}

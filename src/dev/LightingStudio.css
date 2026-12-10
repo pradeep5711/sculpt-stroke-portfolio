@@ -1,0 +1,33 @@
+.lighting-studio{position:fixed;z-index:10020;right:16px;top:84px;width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - 105px);display:flex;flex-direction:column;background:#14171ef5;color:#e4dfd4;border:1px solid #a98d59;border-radius:5px;box-shadow:0 15px 60px #0009;font:12px/1.5 Manrope,Arial,sans-serif;pointer-events:auto;text-align:left}
+.lighting-studio header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #43434a;gap:12px}
+.lighting-studio header strong{font-size:14px}.lighting-studio header span{display:block;font-size:10px;color:#bca575}
+.lighting-studio button{border:1px solid #666051;background:#252b33;color:#eee7d9;padding:6px 10px;font:inherit;border-radius:3px;cursor:pointer}
+.lighting-studio button:hover:not(:disabled){border-color:#ccb27a}.lighting-studio button:disabled{opacity:.4;cursor:default}
+.lighting-studio :is(button,input,select):focus-visible{outline:2px solid #d3b779;outline-offset:2px}
+.lighting-studio-body{overflow:auto;overscroll-behavior:contain;padding:10px 14px 16px}
+.lighting-studio .lighting-studio-note{color:#b4b2b0;font:11px/1.5 Manrope,Arial,sans-serif;margin:6px 0 10px}
+.lighting-studio .lighting-studio-number{display:grid;grid-template-columns:1fr 68px;gap:4px 10px;margin:9px 0;align-items:center}
+.lighting-studio-number>span{grid-column:1/-1;text-transform:capitalize}
+.lighting-studio input[type=range]{width:100%;margin:0;accent-color:#c5a972}
+.lighting-studio input[type=number]{width:68px;min-width:0;background:#0c0e13;color:#eee7d9;border:1px solid #4b4d54;padding:4px;border-radius:3px;font:inherit}
+.lighting-studio details{margin:10px 0;padding:10px 0 2px;border-top:1px solid #353945}
+.lighting-studio summary{cursor:pointer;color:#d0b783;text-transform:capitalize;font-weight:600;margin-bottom:4px}
+.lighting-studio .lighting-studio-color{display:flex;gap:10px;align-items:center;margin:10px 0;text-transform:capitalize}.lighting-studio-color span{flex:1}
+.lighting-studio input[type=color]{width:40px;height:28px;border:1px solid #64605a;background:#101216;padding:2px}
+.lighting-studio code{font-size:10px;color:#cfbc95;overflow-wrap:anywhere}
+.lighting-studio .lighting-studio-check{display:flex;gap:9px;align-items:center;margin:8px 0}.lighting-studio input[type=checkbox]{accent-color:#c5a972}
+.lighting-studio .lighting-studio-select{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}
+.lighting-studio select{background:#0c0e13;color:#eee7d9;border:1px solid #4b4d54;padding:5px;border-radius:3px;font:inherit;max-width:210px}
+.lighting-studio-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:10px}.lighting-studio-actions button:last-child{grid-column:1/-1}
+.lighting-studio-command{display:block;padding:10px;background:#090b10;border:1px solid #343844;user-select:all}
+.lighting-studio-toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.lighting-studio-list{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+.lighting-studio-light-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #3a3f4a;background:#1a1f27;border-radius:3px}
+.lighting-studio-light-row.selected{border-color:#d0b783;background:#242831}
+.lighting-studio-light-select{flex:1;display:flex;align-items:center;gap:8px;background:none!important;border:none!important;padding:0!important;text-align:left;color:inherit}
+.lighting-studio-swatch{width:11px;height:11px;border-radius:50%;border:1px solid #fff5;flex:none}
+.lighting-studio-badge{font-size:10px;color:#bca575;text-transform:uppercase;margin-left:auto}
+.lighting-studio-row-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.lighting-studio-subcard{background:#0f1218;border:1px solid #2b303a;border-radius:4px;padding:8px 10px;margin:8px 0}
+.lighting-studio-subhead{font-size:11px;color:#d0b783;font-weight:600;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+@media(max-width:520px){.lighting-studio{right:8px;top:64px;max-height:calc(100dvh - 78px)}}

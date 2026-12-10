@@ -1,0 +1,4 @@
+Lunar albedo map: NASA Scientific Visualization Studio, CGI Moon Kit (2019).
+https://svs.gsfc.nasa.gov/4720/
+Source: https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_1k.jpg
+Original map preserved; crimson tint and cloud veil applied at runtime.
