@@ -1,0 +1,11 @@
+.resume-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;max-width:100%;min-height:44px;padding:10px 15px;border:1px solid rgba(190,159,98,.42);background:rgba(37,43,51,.38);color:#e9e3d5;font:500 12px/1.4 Manrope,Arial,sans-serif;letter-spacing:.04em;text-decoration:none;transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.resume-link svg{flex-shrink:0;transition:transform .25s ease}
+.resume-link:hover{color:#fff2d5;background:rgba(165,134,77,.13);border-color:#c5a568;transform:translateY(-2px)}
+.resume-link:hover svg{transform:translateY(2px)}
+.resume-link:focus-visible{outline:2px solid #c5a568;outline-offset:4px}
+.resume-link--primary{padding:15px 24px;min-height:50px;background:linear-gradient(135deg,#252b33,#171a21);border-color:#a58a53;font-size:13px;font-weight:600}
+.navbar nav a.resume-link--nav{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;padding:8px 0;border:0;background:transparent;font:inherit;letter-spacing:inherit;color:inherit}
+.navbar nav a.resume-link--nav:hover{color:#d8b879;transform:translateY(-1px)}
+.resume-link--nav svg{width:14px;height:14px}
+@media(max-width:768px){.navbar nav a.resume-link--nav{min-height:48px;padding:14px 8px}.resume-link--primary{width:100%;max-width:320px}.contact-touch-row .resume-link{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.resume-link,.resume-link svg{transition:none}.resume-link:hover,.resume-link:hover svg,.navbar nav a.resume-link--nav:hover{transform:none}}

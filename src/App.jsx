@@ -1,10 +1,13 @@
-import {useState,lazy,Suspense} from 'react'
+import ResumeLink from './ResumeLink.jsx'
+import {lazy,Suspense} from 'react'
+import {Box} from 'lucide-react'
 import usePortfolioNavigation from './usePortfolioNavigation.js'
 import './App.css'
 import PortfolioHeader from './PortfolioHeader.jsx'
 import DeferredCollection from './DeferredCollection.jsx'
 import useMobileRendering from './useMobileRendering.js'
-import DrawingGallery from './DrawingGallery.jsx'
+import DrawingGallery from './DrawingGallery.jsx'
+import ProjectRenderGallery from './ProjectRenderGallery.jsx'
 import digitalDrawings from 'virtual:digital-drawings'
 import CinematicHome from './CinematicHome.jsx'
 const FeaturedRealms=lazy(()=>import('./FeaturedRealms.jsx'))
@@ -19,8 +22,8 @@ import {assetUrl} from './assetUrl.js'
 const GuardianScene=lazy(()=>import('./ModelViewer.jsx'))
 
 const projects=[
- {id:'yazhi',model:'/models/yazhi.glb',embeddedLights:true,title:'Yaazhi',subtitle:'The Divine Guardian',type:'3D',category:'Creature Art',status:'Work in progress',image:'3d-covers/yazhi.webp',coverFit:'contain',description:'A digital sculpture inspired by the mythical guardian of South Indian architecture.'},
- {id:'spore-king',model:'/models/image-creature.glb',title:'Spore King',type:'3D',category:'Creature Design',image:'3d-covers/spore-king.webp',coverFit:'contain',description:'A digital creature sculpture exploring organic forms and anatomy.'},
+ {id:'yazhi',model:'/models/yazhi.glb',embeddedLights:true,title:'Yaazhi',subtitle:'The Divine Guardian',type:'3D',category:'Creature Art',status:'Work in progress',image:'3d-covers/yazhi.webp',coverFit:'contain',description:'A digital sculpture inspired by the mythical guardian of South Indian architecture.',renders:[{src:'/artworks/3d-covers/yazhi.webp',label:'Ornate Render'},{src:'/artworks/yazhi.jpg',label:'Clay Sculpt Render'}]},
+ {id:'spore-king',model:'/models/image-creature.glb',title:'Spore King',type:'3D',category:'Creature Design',image:'3d-covers/spore-king.webp',coverFit:'contain',description:'A digital creature sculpture exploring organic forms and anatomy.',renders:[{src:'/artworks/3d-covers/spore-king.webp',label:'Full-Body Render'},{src:'/artworks/image-creature.jpg',label:'Close-Up Portrait'}]},
  {id:'totem-warden',model:'/models/collection/totem-warden.glb',title:'Totem Warden',type:'3D',category:'Creature Design',embeddedLights:true,image:'3d-covers/totem-warden.webp',coverFit:'contain'},
  {id:'deadpool',model:'/models/collection/deadpool.glb',title:'Deadpool',type:'3D',category:'Character Art',embeddedLights:true,image:'3d-covers/deadpool.webp',coverFit:'contain'},
  {id:'ronin',model:'/models/collection/ronin.glb',title:'Ronin',type:'3D',category:'Character Art',embeddedLights:true,image:'3d-covers/ronin.webp',coverFit:'contain'},
@@ -42,20 +45,6 @@ const legacyProjects=[
  {id:'illustration',title:'Illustration Studies',type:'2D',category:'Digital Art',image:'illustration.jpg'}
 ]
 
-function Artwork({project}){
- const [loaded,setLoaded]=useState(false)
- return <div className="artwork">
-  {!loaded&&<div className="placeholder">
-    <span>{project.type}</span>
-    <small>ARTWORK PREVIEW PENDING</small>
-  </div>}
-  {project.image&&<img src={assetUrl('/artworks/'+project.image)}
-   alt={project.title}
-   style={{display:loaded?'block':'none',objectFit:project.coverFit}}
-   onLoad={()=>setLoaded(true)}
-   onError={()=>setLoaded(false)}/>}
- </div>
-}
 
 function App(){
  const mobile=useMobileRendering()
@@ -73,17 +62,25 @@ function App(){
    <h2>{selected.subtitle}</h2>
    <p>{selected.description||'Project breakdown and final renders will be added here.'}</p>
    {selected.status&&<small>{selected.status}</small>}
-   {selected.gallery?<DrawingGallery key={selected.id} images={selected.gallery}/>:<Artwork key={selected.id} project={selected}/>}
-   {selected.model&&<>
-    <button className="primary" ref={viewerTrigger} onClick={viewer?closeViewer:openViewer}>
-     {viewer?'CLOSE 3D VIEWER':'VIEW INTERACTIVE 3D MODEL'}
-    </button>
-    {viewer&&<div className="model-viewer" role="dialog" aria-modal="true" aria-label="3D model viewer"><button className="viewer-close" onClick={closeViewer}>CLOSE [ESC]</button><div className="viewer-title">{selected.title.toUpperCase()}</div><div className="viewer-guide">{mobile?'ONE FINGER TO ROTATE | PINCH TO ZOOM | TWO FINGERS TO PAN':'LEFT DRAG TO ROTATE | SCROLL TO ZOOM | RIGHT DRAG TO PAN'}</div>
-      <ModelPreviewNotice modelId={selected.id}/>
-     <Suspense fallback={<p>Loading 3D experience...</p>}>
-      <GuardianScene key={selected.id} modelUrl={assetUrl(selected.model)} projectId={selected.id} coverUrl={assetUrl('/artworks/'+selected.image)} title={selected.title} embeddedLights={selected.embeddedLights}/>
-     </Suspense>
-    </div>}
+   {selected.gallery?<DrawingGallery key={selected.id} images={selected.gallery}/>:<ProjectRenderGallery key={selected.id} project={selected}/>}
+   {selected.model&&<>
+    <section className="detail-viewer-section" aria-labelledby="detail-viewer-heading">
+     <div className="detail-viewer-copy">
+      <small>REAL-TIME 3D INSPECTION</small>
+      <h2 id="detail-viewer-heading">Interactive 3D Sculpture<span>.</span></h2>
+      <p>Orbit, zoom, and inspect sculpted forms, materials, and lighting from every angle. Loads on demand.</p>
+     </div>
+     <button type="button" className="detail-viewer-btn" ref={viewerTrigger} onClick={viewer?closeViewer:openViewer}>
+      <Box size={18} strokeWidth={1.7} aria-hidden="true"/>
+      <span>{viewer?'Close 3D Viewer':'Interact with 3D Model'}</span>
+     </button>
+    </section>
+    {viewer&&<div className="model-viewer" role="dialog" aria-modal="true" aria-label="3D model viewer"><button className="viewer-close" onClick={closeViewer}>CLOSE [ESC]</button><div className="viewer-title">{selected.title.toUpperCase()}</div><div className="viewer-guide">{mobile?'ONE FINGER TO ROTATE | PINCH TO ZOOM | TWO FINGERS TO PAN':'LEFT DRAG TO ROTATE | SCROLL TO ZOOM | RIGHT DRAG TO PAN'}</div>
+      <ModelPreviewNotice modelId={selected.id}/>
+     <Suspense fallback={<p>Loading 3D experience...</p>}>
+      <GuardianScene key={selected.id} modelUrl={assetUrl(selected.model)} projectId={selected.id} coverUrl={assetUrl('/artworks/'+selected.image)} title={selected.title} embeddedLights={selected.embeddedLights}/>
+     </Suspense>
+    </div>}
    </>}
    {!selected.gallery&&<div className="breakdown">
     <h2>Project breakdown</h2>
@@ -102,7 +99,7 @@ function App(){
     <BeyondCanvasSkills/>
     <div className="resume">
      <h3>Resume</h3>
-     <p>Resume download will be available once the final CV is added.</p>
+     <ResumeLink variant="primary"/>
     </div>
    </section>
 

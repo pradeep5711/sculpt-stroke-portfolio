@@ -1,3 +1,4 @@
+import ResumeLink from './ResumeLink.jsx'
 import {useEffect,useRef} from 'react'
 import {Box,Film,Layers,Mail,PenTool,Sparkles} from 'lucide-react'
 import {assetUrl} from './assetUrl.js'
@@ -118,6 +119,7 @@ export default function ContactSection(){
         <Mail size={16} strokeWidth={1.6} aria-hidden="true"/>
         <span>pradeeprajan1008@gmail.com</span>
        </a>
+       <ResumeLink/>
       </div>
      </article>
     </div>
