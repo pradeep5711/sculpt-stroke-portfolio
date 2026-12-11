@@ -14,9 +14,11 @@ export default function UnrealProjectX({solo=false}){
  const [galleryOpen,setGalleryOpen]=useState(false),[index,setIndex]=useState(0)
  const [started,setStarted]=useState(false),[theaterOpen,setTheaterOpen]=useState(false)
 
- const go=delta=>setIndex(current=>(current+delta+renders.length)%renders.length)
+ const total=renders.length
+ const totalLabel=String(total).padStart(2,'0')
+ const go=delta=>setIndex(current=>(current+delta+total)%total)
  const select=next=>{
-  setActive((next+renders.length)%renders.length);setFlipped(false)
+  setActive((next+total)%total);setFlipped(false)
   root.current?.querySelectorAll('.unreal-card-tilt').forEach(card=>{card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')})
  }
  const open=(event,renderIndex=active)=>{trigger.current=event.currentTarget;setIndex(renderIndex);setGalleryOpen(true)}
@@ -136,7 +138,7 @@ export default function UnrealProjectX({solo=false}){
   </figure>
 
   <div className="unreal-stills-head">
-   <small className="works-kicker">STILL FRAMES // 03 RENDERED VIEWS</small>
+   <small className="works-kicker">STILL FRAMES // {totalLabel} RENDERED VIEWS</small>
   </div>
 
   <div className="works-carousel-shell" tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Project X render carousel"
@@ -151,18 +153,19 @@ export default function UnrealProjectX({solo=false}){
   >
    <div className="works-stage">{renders.map((render,renderIndex)=>{
     // Same circular offsets and perspective slots as Blender Creations.
-    let offset=(renderIndex-active+renders.length)%renders.length
-    if(offset>renders.length/2)offset-=renders.length
-    const center=offset===0,slot=center?'center':offset===-1?'prev':'next'
-    return <div key={render.name} className={`works-card-slot works-slot-${slot}`} role="group" aria-roledescription="slide" aria-label={`Project X ${render.name}, ${renderIndex+1} of ${renders.length}`} onClick={()=>{if(!center)select(renderIndex)}} style={{'--card-accent':'#c7b38a','--card-secondary':'#424b59'}}>
+    let offset=(renderIndex-active+total)%total
+    if(offset>total/2)offset-=total
+    const center=offset===0,visible=Math.abs(offset)<=1
+    const slot=center?'center':offset===-1?'prev':offset===1?'next':'hidden'
+    return <div key={render.name} className={`works-card-slot works-slot-${slot}`} aria-hidden={!visible} role="group" aria-roledescription="slide" aria-label={`Project X ${render.name}, ${renderIndex+1} of ${total}`} onClick={()=>{if(visible&&!center)select(renderIndex)}} style={{'--card-accent':'#c7b38a','--card-secondary':'#424b59'}}>
      {/* Float and tilt wrappers cannot overwrite the shared Blender flip transform. */}
      <div className="unreal-card-float">
       <div className="unreal-card-tilt" onPointerMove={center?tilt:undefined} onPointerLeave={event=>{event.currentTarget.style.setProperty('--tilt-x','0deg');event.currentTarget.style.setProperty('--tilt-y','0deg')}}>
        <div className={`works-card unreal-card-flipper ${center&&flipped?'is-flipped':''}`}>
         <div className="works-card-face works-card-front" inert={!center||flipped}>
          <div className="works-card-glow" aria-hidden="true"/>
-         <div className="works-card-top"><span className="works-card-index">{String(renderIndex+1).padStart(2,'0')} / 03</span><span className="works-card-cat">Unreal Engine</span></div>
-         <div className="works-card-media works-2d-media"><img src={assetUrl(render.preview)} {...imageAttrs(render.preview)} alt={`Project X — ${render.name}`} loading="lazy" decoding="async"/></div>
+         <div className="works-card-top"><span className="works-card-index">{String(renderIndex+1).padStart(2,'0')} / {totalLabel}</span><span className="works-card-cat">Unreal Engine</span></div>
+         <div className="works-card-media works-2d-media"><img src={assetUrl(render.preview)} {...imageAttrs(render.preview)} alt={`Project X — ${render.name}`} loading={visible?'eager':'lazy'} decoding="async"/></div>
          <div className="works-card-footer"><div><h3>Project X</h3><span className="unreal-render-name">{render.name}</span></div>{center&&<div className="works-front-actions">
           <button type="button" className="works-flip-btn" aria-label={`Flip ${render.name} to render details`} onClick={()=>setFlipped(true)}>Details</button>
           <button type="button" className="works-direct-link unreal-preview-action" aria-label={`View full artwork ${render.name}`} onClick={event=>open(event,renderIndex)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4 9 15M10 4H4v16h16v-6"/></svg></button>
@@ -180,7 +183,7 @@ export default function UnrealProjectX({solo=false}){
    })}</div>
    <div className="works-controls">
     <button type="button" className="works-nav-btn" onClick={()=>select(active-1)} aria-label="Previous Project X card"><span>← Previous</span></button>
-    <div className="works-indicator"><span className="works-counter" aria-live="polite">{String(active+1).padStart(2,'0')} / 03</span><div className="works-pips">{renders.map((render,renderIndex)=><button type="button" key={render.name} className={`works-pip ${renderIndex===active?'active':''}`} aria-label={`Select ${render.name}`} aria-current={renderIndex===active?'true':undefined} onClick={()=>select(renderIndex)}/>)}</div></div>
+    <div className="works-indicator"><span className="works-counter" aria-live="polite">{String(active+1).padStart(2,'0')} / {totalLabel}</span><div className="works-pips">{renders.map((render,renderIndex)=><button type="button" key={render.name} className={`works-pip ${renderIndex===active?'active':''}`} aria-label={`Select ${render.name}`} aria-current={renderIndex===active?'true':undefined} onClick={()=>select(renderIndex)}/>)}</div></div>
     <button type="button" className="works-nav-btn" onClick={()=>select(active+1)} aria-label="Next Project X card"><span>Next →</span></button>
    </div>
   </div>

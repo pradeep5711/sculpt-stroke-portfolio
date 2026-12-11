@@ -801,12 +801,39 @@
   },
   "w": 1920
  },
- "/artworks/unreal-project-x/ST.0195.webp": {
+ "/artworks/unreal-project-x/screenshot-2026-12-12-022635.webp": {
+  "h": 995,
+  "variants": {
+   "1600": "/artwork-variants/unreal-project-x/screenshot-2026-12-12-022635-1600-563a988351.webp",
+   "480": "/artwork-variants/unreal-project-x/screenshot-2026-12-12-022635-480-e8d99247d2.webp",
+   "960": "/artwork-variants/unreal-project-x/screenshot-2026-12-12-022635-960-6d49b7b529.webp"
+  },
+  "w": 1917
+ },
+ "/artworks/unreal-project-x/screenshot-2099.webp": {
   "h": 1080,
   "variants": {
-   "1600": "/artwork-variants/unreal-project-x/ST.0195-1600-7944c768ff.webp",
-   "480": "/artwork-variants/unreal-project-x/ST.0195-480-74e00861d4.webp",
-   "960": "/artwork-variants/unreal-project-x/ST.0195-960-532c237e59.webp"
+   "1600": "/artwork-variants/unreal-project-x/screenshot-2099-1600-8e9f0c8fe8.webp",
+   "480": "/artwork-variants/unreal-project-x/screenshot-2099-480-01e03fa3a8.webp",
+   "960": "/artwork-variants/unreal-project-x/screenshot-2099-960-eaacb3c438.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/unreal-project-x/screenshot-2100.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/unreal-project-x/screenshot-2100-1600-6d67e81e33.webp",
+   "480": "/artwork-variants/unreal-project-x/screenshot-2100-480-d86b4d28e3.webp",
+   "960": "/artwork-variants/unreal-project-x/screenshot-2100-960-0e02936128.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/unreal-project-x/sequencerdooropening-0147.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/unreal-project-x/sequencerdooropening-0147-1600-7f3d5ea6f3.webp",
+   "480": "/artwork-variants/unreal-project-x/sequencerdooropening-0147-480-4b7e0f8e17.webp",
+   "960": "/artwork-variants/unreal-project-x/sequencerdooropening-0147-960-60f3cf12c9.webp"
   },
   "w": 1920
  }

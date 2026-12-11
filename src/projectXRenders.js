@@ -23,8 +23,23 @@ export default [
     "original": "/artworks/unreal-project-x/originals/ST.0188.png"
   },
   {
-    "name": "ST.0195",
-    "preview": "/artworks/unreal-project-x/ST.0195.webp",
-    "original": "/artworks/unreal-project-x/originals/ST.0195.png"
+    "name": "sequencerdooropening.0147",
+    "preview": "/artworks/unreal-project-x/sequencerdooropening-0147.webp",
+    "original": "/artworks/unreal-project-x/sequencerdooropening-0147.webp"
+  },
+  {
+    "name": "Screenshot (2099)",
+    "preview": "/artworks/unreal-project-x/screenshot-2099.webp",
+    "original": "/artworks/unreal-project-x/screenshot-2099.webp"
+  },
+  {
+    "name": "Screenshot (2100)",
+    "preview": "/artworks/unreal-project-x/screenshot-2100.webp",
+    "original": "/artworks/unreal-project-x/screenshot-2100.webp"
+  },
+  {
+    "name": "Screenshot 2026-12-12 022635",
+    "preview": "/artworks/unreal-project-x/screenshot-2026-12-12-022635.webp",
+    "original": "/artworks/unreal-project-x/screenshot-2026-12-12-022635.webp"
   }
 ]
