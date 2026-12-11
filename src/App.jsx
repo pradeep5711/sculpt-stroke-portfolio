@@ -7,7 +7,8 @@ import PortfolioHeader from './PortfolioHeader.jsx'
 import DeferredCollection from './DeferredCollection.jsx'
 import useMobileRendering from './useMobileRendering.js'
 import DrawingGallery from './DrawingGallery.jsx'
-import ProjectRenderGallery from './ProjectRenderGallery.jsx'
+import ProjectRenderGallery from './ProjectRenderGallery.jsx'
+import projectRenders from './projectRenders.js'
 import digitalDrawings from 'virtual:digital-drawings'
 import CinematicHome from './CinematicHome.jsx'
 const FeaturedRealms=lazy(()=>import('./FeaturedRealms.jsx'))
@@ -22,8 +23,8 @@ import {assetUrl} from './assetUrl.js'
 const GuardianScene=lazy(()=>import('./ModelViewer.jsx'))
 
 const projects=[
- {id:'yazhi',model:'/models/yazhi.glb',embeddedLights:true,title:'Yaazhi',subtitle:'The Divine Guardian',type:'3D',category:'Creature Art',status:'Work in progress',image:'3d-covers/yazhi.webp',coverFit:'contain',description:'A digital sculpture inspired by the mythical guardian of South Indian architecture.',renders:[{src:'/artworks/3d-covers/yazhi.webp',label:'Ornate Render'},{src:'/artworks/yazhi.jpg',label:'Clay Sculpt Render'}]},
- {id:'spore-king',model:'/models/image-creature.glb',title:'Spore King',type:'3D',category:'Creature Design',image:'3d-covers/spore-king.webp',coverFit:'contain',description:'A digital creature sculpture exploring organic forms and anatomy.',renders:[{src:'/artworks/3d-covers/spore-king.webp',label:'Full-Body Render'},{src:'/artworks/image-creature.jpg',label:'Close-Up Portrait'}]},
+ {id:'yazhi',model:'/models/yazhi.glb',embeddedLights:true,title:'Yaazhi',subtitle:'The Divine Guardian',type:'3D',category:'Creature Art',status:'Work in progress',image:'3d-covers/yazhi.webp',coverFit:'contain',description:'A digital sculpture inspired by the mythical guardian of South Indian architecture.'},
+ {id:'spore-king',model:'/models/image-creature.glb',title:'Spore King',type:'3D',category:'Creature Design',image:'3d-covers/spore-king.webp',coverFit:'contain',description:'A digital creature sculpture exploring organic forms and anatomy.'},
  {id:'totem-warden',model:'/models/collection/totem-warden.glb',title:'Totem Warden',type:'3D',category:'Creature Design',embeddedLights:true,image:'3d-covers/totem-warden.webp',coverFit:'contain'},
  {id:'deadpool',model:'/models/collection/deadpool.glb',title:'Deadpool',type:'3D',category:'Character Art',embeddedLights:true,image:'3d-covers/deadpool.webp',coverFit:'contain'},
  {id:'ronin',model:'/models/collection/ronin.glb',title:'Ronin',type:'3D',category:'Character Art',embeddedLights:true,image:'3d-covers/ronin.webp',coverFit:'contain'},
@@ -34,8 +35,8 @@ const projects=[
  {id:'batman',model:'/models/collection/batman.glb',title:'Batman',type:'3D',category:'Character Art',embeddedLights:true,image:'3d-covers/batman.webp',coverFit:'contain'},
  {id:'spider-man',model:'/models/collection/spider-man.glb',title:'Spider-Man',type:'3D',category:'Character Art',embeddedLights:true,image:'3d-covers/spider-man.webp',coverFit:'contain'},
  {id:'toothless',model:'/models/collection/toothless.glb',title:'Toothless',type:'3D',category:'Creature Art',embeddedLights:true,image:'3d-covers/toothless.webp',coverFit:'contain'},
- {id:'digital-drawings',title:'Digital Drawings',subtitle:'Sketches, studies and illustrations',type:'2D',category:'Digital Art',description:'A collection of digital sketches, eye studies, character drawings and illustration experiments.',image:(digitalDrawings.find(image=>image.name==='scenary.jpg')||digitalDrawings[0])?.image,gallery:digitalDrawings}
-]
+ {id:'digital-drawings',title:'Digital Drawings',subtitle:'Sketches, studies and illustrations',type:'2D',category:'Digital Art',description:'A collection of digital sketches, eye studies, character drawings and illustration experiments.',image:(digitalDrawings.find(image=>image.name==='scenary.jpg')||digitalDrawings[0])?.image,gallery:digitalDrawings}
+].map(p=>projectRenders[p.id]?{...p,renders:projectRenders[p.id]}:p)
 
 const legacyProjects=[
  {id:'venom',title:'Venom',type:'3D',category:'Character Art',image:'venom.jpg'},

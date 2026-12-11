@@ -393,6 +393,396 @@
   },
   "w": 1160
  },
+ "/artworks/project-renders/batman/render-01.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/batman/render-01-1600-e055be5e97.webp",
+   "480": "/artwork-variants/project-renders/batman/render-01-480-7c3f8c842c.webp",
+   "960": "/artwork-variants/project-renders/batman/render-01-960-4dbf30cff0.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/batman/render-02.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/batman/render-02-1600-8c6d093a0d.webp",
+   "480": "/artwork-variants/project-renders/batman/render-02-480-0e83dd78bc.webp",
+   "960": "/artwork-variants/project-renders/batman/render-02-960-2c99e32217.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/batman/render-03.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/batman/render-03-1600-c039aa31a7.webp",
+   "480": "/artwork-variants/project-renders/batman/render-03-480-75f60f6bf6.webp",
+   "960": "/artwork-variants/project-renders/batman/render-03-960-61586c9311.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/black-panther/render-01.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/black-panther/render-01-1600-08d18d8b15.webp",
+   "480": "/artwork-variants/project-renders/black-panther/render-01-480-00034b87c3.webp",
+   "960": "/artwork-variants/project-renders/black-panther/render-01-960-058a3fa431.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/black-panther/render-02.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/black-panther/render-02-1600-ad448d4d2a.webp",
+   "480": "/artwork-variants/project-renders/black-panther/render-02-480-d0cf830f2b.webp",
+   "960": "/artwork-variants/project-renders/black-panther/render-02-960-2e8d22c19e.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/black-panther/render-03.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/black-panther/render-03-1600-82ebc23f88.webp",
+   "480": "/artwork-variants/project-renders/black-panther/render-03-480-f0b440c26f.webp",
+   "960": "/artwork-variants/project-renders/black-panther/render-03-960-be4ea6402a.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/black-panther/render-04.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/black-panther/render-04-1600-0e0c6df10f.webp",
+   "480": "/artwork-variants/project-renders/black-panther/render-04-480-9595c7ef37.webp",
+   "960": "/artwork-variants/project-renders/black-panther/render-04-960-2dc8461d19.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/deadpool/render-01.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/deadpool/render-01-1600-583c4a9cf0.webp",
+   "480": "/artwork-variants/project-renders/deadpool/render-01-480-3e15d7d175.webp",
+   "960": "/artwork-variants/project-renders/deadpool/render-01-960-8ba50e8f60.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/deadpool/render-02.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/deadpool/render-02-1600-9bfd2b82d3.webp",
+   "480": "/artwork-variants/project-renders/deadpool/render-02-480-7a95adb69f.webp",
+   "960": "/artwork-variants/project-renders/deadpool/render-02-960-75e7798117.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/deadpool/render-03.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/deadpool/render-03-1600-817747ed87.webp",
+   "480": "/artwork-variants/project-renders/deadpool/render-03-480-66a00c9c6b.webp",
+   "960": "/artwork-variants/project-renders/deadpool/render-03-960-b67fafb60d.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/deadpool/render-04.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/deadpool/render-04-1600-46cbe6cb07.webp",
+   "480": "/artwork-variants/project-renders/deadpool/render-04-480-859133504a.webp",
+   "960": "/artwork-variants/project-renders/deadpool/render-04-960-2693ad8a93.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/deadpool/render-05.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/deadpool/render-05-1600-d8b86c0084.webp",
+   "480": "/artwork-variants/project-renders/deadpool/render-05-480-7b9056451c.webp",
+   "960": "/artwork-variants/project-renders/deadpool/render-05-960-29c488175f.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/doctor-doom/render-01.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/doctor-doom/render-01-1600-5479b16a0a.webp",
+   "480": "/artwork-variants/project-renders/doctor-doom/render-01-480-76560b47e7.webp",
+   "960": "/artwork-variants/project-renders/doctor-doom/render-01-960-23d8521af4.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/doctor-doom/render-02.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/doctor-doom/render-02-1600-e42b991c7b.webp",
+   "480": "/artwork-variants/project-renders/doctor-doom/render-02-480-23f702cff5.webp",
+   "960": "/artwork-variants/project-renders/doctor-doom/render-02-960-87e1616a83.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/doctor-doom/render-03.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/doctor-doom/render-03-1600-4dcf5d6a27.webp",
+   "480": "/artwork-variants/project-renders/doctor-doom/render-03-480-43f11cdb5b.webp",
+   "960": "/artwork-variants/project-renders/doctor-doom/render-03-960-c7dda7aa4b.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/doctor-doom/render-04.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/doctor-doom/render-04-1600-ecc69a5e05.webp",
+   "480": "/artwork-variants/project-renders/doctor-doom/render-04-480-77c05a691d.webp",
+   "960": "/artwork-variants/project-renders/doctor-doom/render-04-960-80c9e79bc2.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/faceless-mourner/render-01.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/faceless-mourner/render-01-1600-124bf20b63.webp",
+   "480": "/artwork-variants/project-renders/faceless-mourner/render-01-480-2cf9299688.webp",
+   "960": "/artwork-variants/project-renders/faceless-mourner/render-01-960-6aa28fcd37.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/faceless-mourner/render-02.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/faceless-mourner/render-02-1600-09acf2ab2b.webp",
+   "480": "/artwork-variants/project-renders/faceless-mourner/render-02-480-53da9dd67e.webp",
+   "960": "/artwork-variants/project-renders/faceless-mourner/render-02-960-f39bae63a3.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/faceless-mourner/render-03.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/faceless-mourner/render-03-1600-f3d50f4bfa.webp",
+   "480": "/artwork-variants/project-renders/faceless-mourner/render-03-480-ab424c93e5.webp",
+   "960": "/artwork-variants/project-renders/faceless-mourner/render-03-960-71c2587bd0.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/faceless-mourner/render-04.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/faceless-mourner/render-04-1600-ae5494a845.webp",
+   "480": "/artwork-variants/project-renders/faceless-mourner/render-04-480-9f99940ec0.webp",
+   "960": "/artwork-variants/project-renders/faceless-mourner/render-04-960-c26c20f31f.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/imaginary-model-1/render-01.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/imaginary-model-1/render-01-1600-e644fe1864.webp",
+   "480": "/artwork-variants/project-renders/imaginary-model-1/render-01-480-c91f84726e.webp",
+   "960": "/artwork-variants/project-renders/imaginary-model-1/render-01-960-65ea5523ec.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/imaginary-model-1/render-02.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/imaginary-model-1/render-02-1600-368ff66259.webp",
+   "480": "/artwork-variants/project-renders/imaginary-model-1/render-02-480-946bf1d075.webp",
+   "960": "/artwork-variants/project-renders/imaginary-model-1/render-02-960-3ad68b25ec.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/ronin/render-01.webp": {
+  "h": 2160,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/ronin/render-01-1600-11ac46f13b.webp",
+   "480": "/artwork-variants/project-renders/ronin/render-01-480-79329a422c.webp",
+   "960": "/artwork-variants/project-renders/ronin/render-01-960-9471d5f748.webp"
+  },
+  "w": 3840
+ },
+ "/artworks/project-renders/ronin/render-02.webp": {
+  "h": 2160,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/ronin/render-02-1600-ff08426d75.webp",
+   "480": "/artwork-variants/project-renders/ronin/render-02-480-e0ef88df3f.webp",
+   "960": "/artwork-variants/project-renders/ronin/render-02-960-0a0bc25968.webp"
+  },
+  "w": 3840
+ },
+ "/artworks/project-renders/ronin/render-03.webp": {
+  "h": 2160,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/ronin/render-03-1600-0a8c419c58.webp",
+   "480": "/artwork-variants/project-renders/ronin/render-03-480-1a7e5017e8.webp",
+   "960": "/artwork-variants/project-renders/ronin/render-03-960-e6aa84665d.webp"
+  },
+  "w": 3840
+ },
+ "/artworks/project-renders/spider-man/render-01.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/spider-man/render-01-1600-a2d49d13f0.webp",
+   "480": "/artwork-variants/project-renders/spider-man/render-01-480-7ff210d24b.webp",
+   "960": "/artwork-variants/project-renders/spider-man/render-01-960-0932feb3e1.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/spider-man/render-02.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/spider-man/render-02-1600-f8f4827500.webp",
+   "480": "/artwork-variants/project-renders/spider-man/render-02-480-dc613dfd36.webp",
+   "960": "/artwork-variants/project-renders/spider-man/render-02-960-0ea7301851.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/spider-man/render-03.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/spider-man/render-03-1600-037e9033cc.webp",
+   "480": "/artwork-variants/project-renders/spider-man/render-03-480-2cbd8938e7.webp",
+   "960": "/artwork-variants/project-renders/spider-man/render-03-960-ab6b9d6013.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/spore-king/render-01.webp": {
+  "h": 1920,
+  "variants": {
+   "480": "/artwork-variants/project-renders/spore-king/render-01-480-c5944c854b.webp",
+   "960": "/artwork-variants/project-renders/spore-king/render-01-960-ee303148b0.webp"
+  },
+  "w": 1080
+ },
+ "/artworks/project-renders/spore-king/render-02.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/spore-king/render-02-1600-ced0e72017.webp",
+   "480": "/artwork-variants/project-renders/spore-king/render-02-480-45c73000be.webp",
+   "960": "/artwork-variants/project-renders/spore-king/render-02-960-d685e0f575.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/project-renders/spore-king/render-03.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/spore-king/render-03-1600-1c94569e82.webp",
+   "480": "/artwork-variants/project-renders/spore-king/render-03-480-197b995c6e.webp",
+   "960": "/artwork-variants/project-renders/spore-king/render-03-960-a5752368f2.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/toothless/render-01.webp": {
+  "h": 2160,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/toothless/render-01-1600-fb7204a8a3.webp",
+   "480": "/artwork-variants/project-renders/toothless/render-01-480-38243a82e8.webp",
+   "960": "/artwork-variants/project-renders/toothless/render-01-960-cc921031f7.webp"
+  },
+  "w": 3840
+ },
+ "/artworks/project-renders/toothless/render-02.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/toothless/render-02-1600-5c335aecaf.webp",
+   "480": "/artwork-variants/project-renders/toothless/render-02-480-b7451871d8.webp",
+   "960": "/artwork-variants/project-renders/toothless/render-02-960-9dc37f8de8.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/toothless/render-03.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/toothless/render-03-1600-08132f8f46.webp",
+   "480": "/artwork-variants/project-renders/toothless/render-03-480-2ecaf740a1.webp",
+   "960": "/artwork-variants/project-renders/toothless/render-03-960-0ace337e02.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/toothless/render-04.webp": {
+  "h": 3840,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/toothless/render-04-1600-1ef9b95af1.webp",
+   "480": "/artwork-variants/project-renders/toothless/render-04-480-2525ddfd5d.webp",
+   "960": "/artwork-variants/project-renders/toothless/render-04-960-daec692c83.webp"
+  },
+  "w": 2160
+ },
+ "/artworks/project-renders/totem-warden/render-01.webp": {
+  "h": 1920,
+  "variants": {
+   "480": "/artwork-variants/project-renders/totem-warden/render-01-480-59f2b4c017.webp",
+   "960": "/artwork-variants/project-renders/totem-warden/render-01-960-69c32eae4f.webp"
+  },
+  "w": 1080
+ },
+ "/artworks/project-renders/totem-warden/render-02.webp": {
+  "h": 1920,
+  "variants": {
+   "480": "/artwork-variants/project-renders/totem-warden/render-02-480-8436f06d73.webp",
+   "960": "/artwork-variants/project-renders/totem-warden/render-02-960-ec0435f7a3.webp"
+  },
+  "w": 1080
+ },
+ "/artworks/project-renders/totem-warden/render-03.webp": {
+  "h": 1920,
+  "variants": {
+   "480": "/artwork-variants/project-renders/totem-warden/render-03-480-71ed2bad22.webp",
+   "960": "/artwork-variants/project-renders/totem-warden/render-03-960-c8bfe15e80.webp"
+  },
+  "w": 1080
+ },
+ "/artworks/project-renders/totem-warden/render-04.webp": {
+  "h": 1920,
+  "variants": {
+   "480": "/artwork-variants/project-renders/totem-warden/render-04-480-737d5598b0.webp",
+   "960": "/artwork-variants/project-renders/totem-warden/render-04-960-c336f78fab.webp"
+  },
+  "w": 1080
+ },
+ "/artworks/project-renders/yazhi/render-01.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/yazhi/render-01-1600-f21ecc9f4e.webp",
+   "480": "/artwork-variants/project-renders/yazhi/render-01-480-d7954a2180.webp",
+   "960": "/artwork-variants/project-renders/yazhi/render-01-960-31c376ca3f.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/project-renders/yazhi/render-02.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/yazhi/render-02-1600-6a4ab54579.webp",
+   "480": "/artwork-variants/project-renders/yazhi/render-02-480-f239ca7199.webp",
+   "960": "/artwork-variants/project-renders/yazhi/render-02-960-23332f6201.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/project-renders/yazhi/render-03.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/yazhi/render-03-1600-257411af71.webp",
+   "480": "/artwork-variants/project-renders/yazhi/render-03-480-1c43786b25.webp",
+   "960": "/artwork-variants/project-renders/yazhi/render-03-960-d221445883.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/project-renders/yazhi/render-04.webp": {
+  "h": 1080,
+  "variants": {
+   "1600": "/artwork-variants/project-renders/yazhi/render-04-1600-813165c499.webp",
+   "480": "/artwork-variants/project-renders/yazhi/render-04-480-6225480a9d.webp",
+   "960": "/artwork-variants/project-renders/yazhi/render-04-960-f39ad7dd5b.webp"
+  },
+  "w": 1920
+ },
+ "/artworks/project-renders/yazhi/render-05.webp": {
+  "h": 1920,
+  "variants": {
+   "480": "/artwork-variants/project-renders/yazhi/render-05-480-d46e670dba.webp",
+   "960": "/artwork-variants/project-renders/yazhi/render-05-960-7d9e4d2b89.webp"
+  },
+  "w": 1080
+ },
  "/artworks/unreal-project-x/ST.0027.webp": {
   "h": 1080,
   "variants": {

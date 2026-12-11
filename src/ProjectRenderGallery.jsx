@@ -235,12 +235,16 @@ export default function ProjectRenderGallery({project}){
     <img
      key={current.src}
      src={assetUrl(current.src)}
+     width={current.width}
+     height={current.height}
      {...imageAttrs(current.src,DETAIL_SIZES)}
      alt={current.alt||`${project.title} — ${current.label||'Render'}`}
      style={{
       opacity:isLoaded?1:0,
       objectFit:project.coverFit||'contain',
      }}
+     loading={safeIndex===0?'eager':'lazy'}
+     fetchPriority={safeIndex===0?'high':'auto'}
      decoding="async"
      onLoad={()=>setLoadedMap(prev=>({...prev,[current.src]:true}))}
      onError={()=>setErrorMap(prev=>({...prev,[current.src]:true}))}

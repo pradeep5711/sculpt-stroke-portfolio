@@ -111,8 +111,9 @@
 
 .render-stage-trigger img{
  display:block;
- width:100%;
- max-height:clamp(300px,64vh,680px);
+ width:auto;
+ max-width:100%;
+ max-height:clamp(300px,66vh,700px);
  height:auto;
  object-fit:contain;
  transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1);
@@ -167,9 +168,9 @@
 }
 
 .render-thumb img{
- width:48px;
+ width:56px;
  height:48px;
- object-fit:cover;
+ object-fit:contain;
  background:#080910;
  border:1px solid rgba(255,255,255,.08);
 }
