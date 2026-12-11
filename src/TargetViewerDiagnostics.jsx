@@ -4,11 +4,11 @@ import * as THREE from 'three'
 import './TargetViewerDiagnostics.css'
 
 export const diagnosticTarget=id=>id==='spore-king'||id==='doctor-doom'
-export function useTargetViewerDiagnostics(id){
+export function useTargetViewerDiagnostics(id,effectsMode='approved'){
  const enabled=diagnosticTarget(id)&&(import.meta.env.DEV||new URLSearchParams(location.search).get('viewerDebug')==='1')
  const [plain,setPlain]=useState(false),[events,setEvents]=useState([])
  const mode=useRef('approved'),started=useRef(performance.now()),shaderError=useRef(false)
- mode.current=plain?'plain':'approved'
+ mode.current=plain?'plain':effectsMode
  const record=useCallback((stage,status,data={})=>{
   if(!enabled)return
   if(stage==='shader'&&status==='failed')shaderError.current=true
@@ -20,11 +20,12 @@ export function useTargetViewerDiagnostics(id){
  return {enabled,plain:enabled&&plain,setPlain,shaderError,record:enabled?record:undefined,events}
 }
 
-export function TargetViewerDiagnosticsPanel({diagnostics,modelId,modelUrl,error}){
+export function TargetViewerDiagnosticsPanel({diagnostics,modelId,modelUrl,error,safeEffects=false,onToggleFullEffects}){
  const {enabled,plain,setPlain,events}=diagnostics
  if(!enabled)return null
  const stages=['webgl-context','download','meshopt','decode','scene-attachment','camera','lighting','shader','post-processing','mesh-draw','rendered-frame']
- const latest=stage=>events.filter(e=>(e.mode===(plain?'plain':'approved')||['download','meshopt','decode'].includes(stage))&&e.stage===stage).at(-1)
+ const currentMode=plain?'plain':safeEffects?'safe':'approved'
+ const latest=stage=>events.filter(e=>(e.mode===currentMode||['download','meshopt','decode','camera','scene-attachment'].includes(stage))&&e.stage===stage).at(-1)
  const exportReport=()=>{
   const blob=new Blob([JSON.stringify({modelId,modelUrl,error,events},null,2)],{type:'application/json'})
   const url=URL.createObjectURL(blob),a=document.createElement('a')
@@ -32,8 +33,8 @@ export function TargetViewerDiagnosticsPanel({diagnostics,modelId,modelUrl,error
  }
  return <details className="target-viewer-diagnostics" open>
   <summary>Temporary viewer diagnostics — {modelId}</summary>
-  <div className="diagnostic-actions"><button type="button" onClick={()=>setPlain(!plain)}>{plain?'Return to approved pipeline':'Use plain render (bypass effects)'}</button><button type="button" onClick={exportReport}>Export JSON</button></div>
-  <p>Mode: {plain?'PLAIN — original imported materials; neutral lights; no custom paint, environment or post-processing':'APPROVED — unchanged saved profile'}. GPU submission is not visual approval.</p>
+  <div className="diagnostic-actions"><button type="button" onClick={()=>setPlain(!plain)}>{plain?'Return to approved pipeline':'Use plain render (bypass effects)'}</button><button type="button" disabled={plain} onClick={onToggleFullEffects}>{safeEffects?'Test full post-processing':'Return to safe rendering'}</button><button type="button" onClick={exportReport}>Export JSON</button></div>
+  <p>Mode: {plain?'PLAIN — original imported materials; neutral lights; no custom paint, environment or post-processing':safeEffects?'SAFE — saved lighting and materials; bloom/SSAO/color grading bypassed':'APPROVED — unchanged saved profile'}. GPU submission is not visual approval.</p>
   {error&&<p role="alert">Viewer error: {error}</p>}
   <ol>{stages.map(stage=>{const event=latest(stage);return <li key={stage}><details><summary>{stage}: {event?`${event.status} (${event.ms}ms)`:'waiting'}</summary>{event&&<pre>{JSON.stringify(event.data,null,2)}</pre>}</details></li>})}</ol>
  </details>

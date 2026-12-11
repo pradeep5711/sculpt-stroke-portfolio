@@ -11,7 +11,8 @@ const FeaturedRealms=lazy(()=>import('./FeaturedRealms.jsx'))
 const WorksCollection=lazy(()=>import('./WorksCollection.jsx'))
 const WorldAtmosphere=lazy(()=>import('./WorldAtmosphere.jsx'))
 import BeyondCanvasSkills from './BeyondCanvasSkills.jsx'
-import Achievements from './Achievements.jsx'
+import Achievements from './Achievements.jsx'
+import ContactSection from './ContactSection.jsx'
 import ModelPreviewNotice from './ModelPreviewNotice.jsx'
 import {assetUrl} from './assetUrl.js'
 
@@ -107,12 +108,7 @@ function App(){
 
    <Achievements/>
 
-   <section id="contact" className="section contact">
-    <small>03 / CONTACT</small>
-    <h2>Let's create<br/>something<span>.</span></h2>
-    <p>Open to discussing creative projects and career opportunities in 3D art.</p>
-    <p className="pending">Professional contact details coming soon.</p>
-   </section>
+   <ContactSection/>
   </>}
   <footer>Pradeep Rajan <span>SCULPT &times; STROKE</span></footer>
  </main>

@@ -40,11 +40,13 @@ function createBloomPass(bloom){
  return pass
 }
 
-function createRenderTarget(gl,width,height){
+function createRenderTarget(gl,width,height,inPlaceBloom=false){
  const dpr=gl.getPixelRatio()
  return new THREE.WebGLRenderTarget(Math.max(1,Math.floor(width*dpr)),Math.max(1,Math.floor(height*dpr)),{
   type:THREE.HalfFloatType,
-  samples:gl.capabilities.isWebGL2?4:0,
+  // UnrealBloomPass adds glow back into its input target. On ANGLE/D3D11,
+  // blending into a multisampled half-float target can erase the resolved frame.
+  samples:!inPlaceBloom&&gl.capabilities.isWebGL2?4:0,
  })
 }
 
@@ -93,7 +95,7 @@ function PostProcessingRunner({ssao,bloom,contrast,saturation,onFailure,onDiagno
   let bloomPass=null,selectiveBloomPass=null,mixPass=null,gradePass=null
 
   if(!selective){
-   const target=createRenderTarget(gl,512,512)
+   const target=createRenderTarget(gl,512,512,bloomActive)
    mainComposer=new EffectComposer(gl,target)
    mainComposer.addPass(new RenderPass(scene,camera))
    if(ssaoActive){
@@ -108,7 +110,7 @@ function PostProcessingRunner({ssao,bloom,contrast,saturation,onFailure,onDiagno
    const output=new OutputPass();created.push(output);mainComposer.addPass(output)
    composers.push(mainComposer)
   }else{
-   const bloomTarget=createRenderTarget(gl,512,512)
+   const bloomTarget=createRenderTarget(gl,512,512,true)
    bloomComposer=new EffectComposer(gl,bloomTarget)
    bloomComposer.renderToScreen=false
    bloomComposer.addPass(new RenderPass(scene,camera))

@@ -1,5 +1,5 @@
 import useMobileRendering from './useMobileRendering.js'
-import {useTargetViewerDiagnostics,TargetViewerDiagnosticsPanel,DiagnosticPlainLighting,DiagnosticsSceneProbe} from './TargetViewerDiagnostics.jsx'
+import {diagnosticTarget,useTargetViewerDiagnostics,TargetViewerDiagnosticsPanel,DiagnosticPlainLighting,DiagnosticsSceneProbe} from './TargetViewerDiagnostics.jsx'
 import {Suspense,useMemo,useRef,useLayoutEffect,useEffect,useState,lazy,useCallback,use} from 'react'
 import {Canvas,useThree} from '@react-three/fiber'
 import {OrbitControls,Html,ContactShadows} from '@react-three/drei'
@@ -518,7 +518,10 @@ export default function ModelViewer({modelUrl,projectId,coverUrl,title}){
  const [effectsWarning,setEffectsWarning]=useState(null)
  const [effectsRetry,setEffectsRetry]=useState(0)
  const profileId=resolveLightingProfileId(projectId,modelUrl)
- const diagnostics=useTargetViewerDiagnostics(profileId)
+ const safeModel=diagnosticTarget(profileId)
+ const [testFullEffects,setTestFullEffects]=useState(false)
+ const safeEffects=safeModel&&!testFullEffects
+ const diagnostics=useTargetViewerDiagnostics(profileId,safeEffects?'safe':'approved')
  const [pilotVariant,setPilotVariant]=useState('original')
  const pilotUrl=import.meta.env.DEV&&modelUrl.startsWith('/models/')?modelUrl.replace(/^\/models\//,'/__dev-pilots/'):null
  const activeModelUrl=import.meta.env.DEV&&pilotUrl&&pilotVariant==='optimized'?pilotUrl:modelUrl
@@ -536,6 +539,14 @@ export default function ModelViewer({modelUrl,projectId,coverUrl,title}){
  const diagnosticMode=diagState.url===modelUrl?diagState.mode:'nomad'
  const isolatedMeshId=diagState.url===modelUrl?diagState.isolatedId:null
  const profile=draft?.id===profileId?draft.profile:originalProfile
+ const handleEffectsFailure=useCallback(message=>{
+  setEffectsWarning(message)
+  setTestFullEffects(false)
+ },[])
+ const toggleFullEffects=()=>{setEffectsWarning(null);setEffectsRetry(value=>value+1);setTestFullEffects(value=>!value)}
+ useEffect(()=>{
+  if(safeEffects)diagnostics.record?.('post-processing','bypassed',{reason:'Model-specific compatibility rendering',savedProfileUnchanged:true,bloom:false,ssao:false,colorGrade:false,materials:'unchanged',lighting:'saved profile'})
+ },[safeEffects,diagnostics.record])
  const onStudioChange=useCallback(next=>setDraft({id:profileId,profile:next}),[profileId])
  const gizmoLights=useMemo(()=>{
   if(!import.meta.env.DEV||!studioOpen)return null
@@ -589,6 +600,7 @@ export default function ModelViewer({modelUrl,projectId,coverUrl,title}){
   diagnostics.record?.('camera','reset',{position:orbit.object.position.toArray(),target:orbit.target.toArray(),near:orbit.object.near,far:orbit.object.far})
  }
  useEffect(()=>{if(runtimeError)diagnostics.record?.('viewer-error','failed',{message:runtimeError})},[runtimeError,diagnostics.record])
+ const postProcessingActive=!safeEffects&&!diagnostics.plain&&(Boolean(profile.ssao?.enabled)||Boolean(profile.bloom?.enabled)||(profile.contrast??1)!==1||(profile.saturation??1)!==1)
  const modelReady=loadState.status==='ready'&&Boolean(loadState.asset)&&!runtimeError
  return <>
  <ViewerErrorBoundary key={`${modelUrl}:${retryToken}`} onError={setRuntimeError}>
@@ -611,15 +623,15 @@ export default function ModelViewer({modelUrl,projectId,coverUrl,title}){
      onMove={(id,handle,coords)=>studioApiRef.current?.moveLight(id,handle,coords)}
     />
    </Suspense>}
-   {modelReady&&!diagnostics.plain&&<BloomEffects onDiagnostic={diagnostics.record} key={effectsRetry} onFailure={profileId==='spore-king'||profileId==='doctor-doom'?setEffectsWarning:undefined} ssao={profile.ssao} bloom={profile.bloom} contrast={profile.contrast??1} saturation={profile.saturation??1}/>}
+   {modelReady&&postProcessingActive&&<BloomEffects onDiagnostic={diagnostics.record} key={effectsRetry} onFailure={safeModel?handleEffectsFailure:undefined} ssao={profile.ssao} bloom={profile.bloom} contrast={profile.contrast??1} saturation={profile.saturation??1}/>}
    {modelReady&&<Html fullscreen style={{pointerEvents:'none'}}>
     <button className="viewer-reset" style={{pointerEvents:'auto'}} onClick={resetView}>RESET VIEW</button>
    </Html>}
-   {diagnostics.enabled&&<DiagnosticsSceneProbe key={diagnostics.plain?'plain':'approved'} record={diagnostics.record} ready={modelReady} shaderError={diagnostics.shaderError} plain={diagnostics.plain} profile={profile} postProcessingActive={!diagnostics.plain&&(Boolean(profile.ssao?.enabled)||Boolean(profile.bloom?.enabled)||(profile.contrast??1)!==1||(profile.saturation??1)!==1)}/>}
+   {diagnostics.enabled&&<DiagnosticsSceneProbe key={diagnostics.plain?'plain':safeEffects?'safe':'approved'} record={diagnostics.record} ready={modelReady} shaderError={diagnostics.shaderError} plain={diagnostics.plain} profile={profile} postProcessingActive={postProcessingActive}/>}
   </Canvas>
  </ViewerErrorBoundary>
- {effectsWarning&&<aside className="viewer-effects-warning" role="status" aria-live="polite"><span>{effectsWarning}</span><button type="button" onClick={()=>{setEffectsWarning(null);setEffectsRetry(value=>value+1)}}>Retry lighting</button></aside>}
- <TargetViewerDiagnosticsPanel diagnostics={diagnostics} modelId={profileId} modelUrl={activeModelUrl} error={runtimeError||loadState.error}/>
+ {effectsWarning&&<aside className="viewer-effects-warning" role="status" aria-live="polite"><span>{effectsWarning}</span><button type="button" onClick={()=>setEffectsWarning(null)}>Dismiss</button></aside>}
+ <TargetViewerDiagnosticsPanel safeEffects={safeEffects} onToggleFullEffects={toggleFullEffects} diagnostics={diagnostics} modelId={profileId} modelUrl={activeModelUrl} error={runtimeError||loadState.error}/>
  <ViewerStatusOverlay status={runtimeError?'error':loadState.status} percent={loadState.percent} loadedBytes={loadState.loadedBytes} totalBytes={loadState.totalBytes} error={runtimeError||loadState.error} onRetry={handleRetry} coverUrl={coverUrl} artworkTitle={title}/>
  {import.meta.env.DEV&&ModelPilotComparison&&pilotUrl&&<Suspense fallback={null}><ModelPilotComparison modelUrl={modelUrl} pilotUrl={pilotUrl} variant={pilotVariant} status={runtimeError?'error':loadState.status} onSelect={handlePilotVariantSelect}/></Suspense>}
  {modelReady&&import.meta.env.DEV&&DeadpoolDiagnostics&&profileId==='deadpool'&&<Suspense fallback={null}><DeadpoolDiagnostics key={modelUrl} meshes={diagnosticMeshes} mode={diagnosticMode} isolatedId={isolatedMeshId} onModeChange={mode=>setDiagState(prev=>({url:modelUrl,mode,isolatedId:prev.url===modelUrl?prev.isolatedId:null}))} onIsolateChange={isolatedId=>setDiagState(prev=>({url:modelUrl,mode:prev.url===modelUrl?prev.mode:'nomad',isolatedId}))}/></Suspense>}
