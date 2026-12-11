@@ -1,3 +1,16 @@
+export const projectXVideo = {
+  title: 'Project X',
+  subtitle: 'Imperial Hangar Sequence',
+  src: '/videos/project-x-cinematic.mp4',
+  poster: '/videos/project-x-poster.jpg',
+  duration: '00:53',
+  resolution: '1920 × 1080',
+  fps: '29.97 fps',
+  audio: 'Original Stereo Audio',
+  description:
+    'Real-time Unreal Engine cinematic featuring an Imperial shuttle landing, stormtrooper battalion formation, and atmospheric crimson hangar lighting.',
+}
+
 export default [
   {
     "name": "ST.0027",

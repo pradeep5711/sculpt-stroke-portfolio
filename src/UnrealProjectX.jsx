@@ -1,18 +1,44 @@
 import {useEffect,useRef,useState} from 'react'
-import renders from './projectXRenders.js'
+import {Maximize2,Play,Volume2} from 'lucide-react'
+import renders,{projectXVideo} from './projectXRenders.js'
 import './UnrealProjectX.css'
 import {imageAttrs} from './responsiveImage.js'
 import {assetUrl} from './assetUrl.js'
 
 export default function UnrealProjectX({solo=false}){
- const root=useRef(null),dialog=useRef(null),trigger=useRef(null),touch=useRef(null),swiped=useRef(false)
- const [active,setActive]=useState(0),[flipped,setFlipped]=useState(false),[galleryOpen,setGalleryOpen]=useState(false),[index,setIndex]=useState(0)
+ const root=useRef(null),dialog=useRef(null),theaterDialog=useRef(null)
+ const trigger=useRef(null),theaterTrigger=useRef(null)
+ const inlineVideo=useRef(null),theaterVideo=useRef(null),handoff=useRef({time:0,volume:1,muted:false})
+ const touch=useRef(null),swiped=useRef(false)
+ const [active,setActive]=useState(0),[flipped,setFlipped]=useState(false)
+ const [galleryOpen,setGalleryOpen]=useState(false),[index,setIndex]=useState(0)
+ const [started,setStarted]=useState(false),[theaterOpen,setTheaterOpen]=useState(false)
+
  const go=delta=>setIndex(current=>(current+delta+renders.length)%renders.length)
  const select=next=>{
   setActive((next+renders.length)%renders.length);setFlipped(false)
   root.current?.querySelectorAll('.unreal-card-tilt').forEach(card=>{card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')})
  }
  const open=(event,renderIndex=active)=>{trigger.current=event.currentTarget;setIndex(renderIndex);setGalleryOpen(true)}
+
+ const startInline=()=>{
+  const video=inlineVideo.current
+  setStarted(true)
+  if(!video)return
+  video.muted=false
+  video.play().catch(()=>{})
+ }
+
+ const openTheater=event=>{
+  theaterTrigger.current=event.currentTarget
+  const inline=inlineVideo.current
+  if(inline){
+   handoff.current={time:inline.currentTime||0,volume:inline.volume??1,muted:Boolean(inline.muted)}
+   inline.pause()
+  }
+  setTheaterOpen(true)
+ }
+
  useEffect(()=>{
   const section=root.current
   if(!section||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -22,20 +48,97 @@ export default function UnrealProjectX({solo=false}){
   section.classList.add('has-reveal');observer.observe(section)
   return()=>{observer.disconnect();section.classList.remove('has-reveal')}
  },[])
+
  useEffect(()=>{
   if(!galleryOpen)return
   const modal=dialog.current,overflow=document.body.style.overflow
   document.body.style.overflow='hidden';modal.showModal()
   return()=>{if(modal.open)modal.close();document.body.style.overflow=overflow;trigger.current?.focus({preventScroll:true})}
  },[galleryOpen])
+
+ useEffect(()=>{
+  if(!theaterOpen)return
+  const modal=theaterDialog.current,overflow=document.body.style.overflow
+  document.body.style.overflow='hidden';modal.showModal()
+  const video=theaterVideo.current
+  if(video){
+   const {time,volume,muted}=handoff.current
+   const sync=()=>{
+    if(time>0&&Number.isFinite(video.duration))video.currentTime=Math.min(time,Math.max(0,video.duration-0.1))
+    video.volume=volume;video.muted=muted
+    video.play().catch(()=>{})
+   }
+   if(video.readyState>=1)sync()
+   else video.addEventListener('loadedmetadata',sync,{once:true})
+  }
+  return()=>{
+   if(video)video.pause()
+   if(modal.open)modal.close()
+   document.body.style.overflow=overflow
+   theaterTrigger.current?.focus({preventScroll:true})
+  }
+ },[theaterOpen])
+
  const tilt=event=>{
   if(event.pointerType==='touch'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
   const card=event.currentTarget,rect=card.getBoundingClientRect()
   card.style.setProperty('--tilt-x',`${-(event.clientY-rect.top-rect.height/2)/rect.height*10}deg`)
   card.style.setProperty('--tilt-y',`${(event.clientX-rect.left-rect.width/2)/rect.width*12}deg`)
  }
+
+ const videoSrc=assetUrl(projectXVideo.src)
+ const posterSrc=assetUrl(projectXVideo.poster)
+
  return <section ref={root} className={`works-2d-section unreal-project-x ${solo?'is-solo':''}`} aria-labelledby="unreal-heading" style={{'--works-accent':'#c7b38a','--works-secondary':'#424b59'}}>
-  <div className="works-2d-head"><div><small className="works-kicker">UNREAL ENGINE // REAL-TIME RENDERING</small><h3 className="works-2d-title" id="unreal-heading">Unreal Engine<span>.</span></h3><p className="works-2d-sub">Project X · Cinematic Render Gallery</p></div></div>
+  <div className="works-2d-head"><div><small className="works-kicker">UNREAL ENGINE // REAL-TIME CINEMATIC</small><h3 className="works-2d-title" id="unreal-heading">Unreal Engine<span>.</span></h3><p className="works-2d-sub">Project X · Real-Time Cinematic Sequence &amp; Render Gallery</p></div></div>
+
+  <figure className="unreal-cinema-showcase">
+   <div className="unreal-cinema-bar">
+    <div className="unreal-cinema-meta">
+     <span className="unreal-cinema-kicker">FEATURED SEQUENCE // {projectXVideo.title.toUpperCase()}</span>
+     <span className="unreal-cinema-specs">{projectXVideo.duration} · {projectXVideo.resolution} · {projectXVideo.fps}</span>
+    </div>
+    <button type="button" className="unreal-theater-btn" onClick={openTheater} aria-label="Watch Project X cinematic in fullscreen theater">
+     <Maximize2 size={14} strokeWidth={1.7} aria-hidden="true"/>
+     <span>Theater View</span>
+    </button>
+   </div>
+
+   <div className={`unreal-cinema-stage ${started?'is-playing':''}`}>
+    <video
+     ref={inlineVideo}
+     src={videoSrc}
+     poster={posterSrc}
+     controls={started}
+     playsInline
+     preload="metadata"
+     onPlay={()=>setStarted(true)}
+     aria-label={`${projectXVideo.title} — ${projectXVideo.subtitle} Unreal Engine cinematic`}
+    />
+    {!started&&<button type="button" className="unreal-play-overlay" onClick={startInline} aria-label={`Play ${projectXVideo.title} cinematic with original audio`}>
+     <span className="unreal-play-disc" aria-hidden="true"><Play size={26} fill="currentColor" strokeWidth={1.5}/></span>
+     <span className="unreal-play-label">Play Cinematic</span>
+     <span className="unreal-play-sub"><Volume2 size={13} strokeWidth={1.8} aria-hidden="true"/> {projectXVideo.duration} · {projectXVideo.audio}</span>
+    </button>}
+   </div>
+
+   <figcaption className="unreal-cinema-footer">
+    <div className="unreal-cinema-copy">
+     <h4>{projectXVideo.title} — {projectXVideo.subtitle}</h4>
+     <p>{projectXVideo.description}</p>
+    </div>
+    <div className="unreal-cinema-tags" aria-label="Cinematic technical details">
+     <span>Unreal Engine</span>
+     <span>{projectXVideo.resolution}</span>
+     <span>{projectXVideo.audio}</span>
+    </div>
+   </figcaption>
+  </figure>
+
+  <div className="unreal-stills-head">
+   <small className="works-kicker">STILL FRAMES // 03 RENDERED VIEWS</small>
+  </div>
+
   <div className="works-carousel-shell" tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Project X render carousel"
    onKeyDown={event=>{
     if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();select(active+(event.key==='ArrowRight'?1:-1))}
@@ -81,6 +184,17 @@ export default function UnrealProjectX({solo=false}){
     <button type="button" className="works-nav-btn" onClick={()=>select(active+1)} aria-label="Next Project X card"><span>Next →</span></button>
    </div>
   </div>
+
+  <dialog ref={theaterDialog} className="drawing-lightbox unreal-theater-modal" aria-label="Project X fullscreen cinematic theater" onClose={()=>setTheaterOpen(false)} onClick={event=>{if(event.target===event.currentTarget)setTheaterOpen(false)}}>
+   <div className="drawing-lightbox-content unreal-theater-content">
+    <button type="button" className="drawing-lightbox-close" onClick={()=>setTheaterOpen(false)} aria-label="Close Project X theater">CLOSE [ESC]</button>
+    {theaterOpen&&<>
+     <video ref={theaterVideo} className="unreal-theater-video" src={videoSrc} poster={posterSrc} controls playsInline aria-label={`${projectXVideo.title} fullscreen cinematic video`}/>
+     <p className="unreal-theater-caption">{projectXVideo.title} — {projectXVideo.subtitle} · {projectXVideo.resolution} · {projectXVideo.audio}</p>
+    </>}
+   </div>
+  </dialog>
+
   <dialog ref={dialog} className="drawing-lightbox unreal-render-lightbox" aria-label="Project X fullscreen render gallery" onClose={()=>setGalleryOpen(false)} onClick={event=>{if(event.target===event.currentTarget)setGalleryOpen(false)}}
    onKeyDown={event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();event.stopPropagation();go(event.key==='ArrowRight'?1:-1)}}}
    onTouchStart={event=>{const point=event.changedTouches[0];touch.current={x:point.clientX,y:point.clientY}}}
