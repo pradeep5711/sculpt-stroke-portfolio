@@ -1,4 +1,5 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react'
+import {ArrowUpRight} from 'lucide-react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import DigitalDrawingsCarousel from './DigitalDrawingsCarousel.jsx'
@@ -40,6 +41,8 @@ function getCircularOffset(index,active,total){
  if(diff<-half)diff+=total
  return diff
 }
+
+const FILTER_LABELS={'All':'All','3D':'3D','2D':'2D','Blender':'Blender','Unreal Engine':'Unreal','Photoshop Design':'Photoshop','Illustrator Mockups':'Illustrator'}
 
 export default function WorksCollection({projects,filter,setFilter,onOpenViewer}){
  const sectionRef=useRef(null)
@@ -188,7 +191,7 @@ export default function WorksCollection({projects,filter,setFilter,onOpenViewer}
        className={filter===f?'active':''}
        onClick={()=>setFilter(f)}
       >
-       {f==='All'?'All works':f==='Illustrator Mockups'?'Illustrator':(f==='Unreal Engine'||f==='Photoshop Design')?f:`${f} Artwork`}
+       {FILTER_LABELS[f]||f}
       </button>
      ))}
     </div>
@@ -284,7 +287,7 @@ export default function WorksCollection({projects,filter,setFilter,onOpenViewer}
              aria-label={`Open ${title} project`}
              onClick={(e)=>e.stopPropagation()}
             >
-             &#8599;
+             <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true"/>
             </a>
            </div>
           )}

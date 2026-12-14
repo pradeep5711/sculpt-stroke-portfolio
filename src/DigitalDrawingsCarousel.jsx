@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
+import {ArrowUpRight} from 'lucide-react'
 import DrawingGallery from './DrawingGallery.jsx'
 import {imageAttrs} from './responsiveImage.js'
 import {assetUrl} from './assetUrl.js'
@@ -264,7 +265,7 @@ export default function DigitalDrawingsCarousel({gallery=[],archiveId='digital-d
  >
   <div className="works-2d-head">
    <div>
-    <small className="works-kicker">04 // 2D DIGITAL DRAWINGS &amp; STUDIES</small>
+    <small className="works-kicker">2D // DIGITAL DRAWINGS &amp; STUDIES</small>
     <h3 className="works-2d-title">Digital Drawings<span>.</span></h3>
     <p className="works-2d-sub">Illustrations, character concepts, and anatomy studies across all {gallery.length||22} works.</p>
    </div>
@@ -350,7 +351,7 @@ export default function DigitalDrawingsCarousel({gallery=[],archiveId='digital-d
             aria-label={`View full ${card.title}`}
             onClick={(e)=>{e.stopPropagation();openCardArtwork(card,e)}}
            >
-            &#8599;
+            <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true"/>
            </button>
           </div>
          )}

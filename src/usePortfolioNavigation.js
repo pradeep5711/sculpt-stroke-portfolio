@@ -1,6 +1,7 @@
 import {useCallback,useLayoutEffect,useRef,useState} from 'react'
 
-const currentRoute=()=>window.location.hash||'#home'
+const currentRoute=()=>{const hash=window.location.hash;return !hash||hash==='#'?'#home':hash}
+const scrollBehavior=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
 const projectRoute=route=>route.startsWith('#project/')
 const position=()=>({x:window.scrollX,y:window.scrollY})
 let fallbackKey=0
@@ -20,7 +21,7 @@ export default function usePortfolioNavigation(){
   const initial={version:1,key:key(),index:0,route:currentRoute(),filter:'All',viewer:false,scroll:null,works:null}
   write(initial);return initial
  })
- const current=useRef(entry),scrollFrame=useRef(0),viewerTrigger=useRef(null)
+ const current=useRef(entry),scrollFrame=useRef(0),viewerTrigger=useRef(null),lastRoute=useRef(entry.route)
  current.current=entry
  const snapshot=useCallback(()=>{
   cancelAnimationFrame(scrollFrame.current);scrollFrame.current=0
@@ -80,12 +81,53 @@ export default function usePortfolioNavigation(){
   }
  },[entry.viewer,entry.key])
  useLayoutEffect(()=>{
+  // Coming back from a project page swaps the whole page in, so jump straight to the section.
+  const fromProject=projectRoute(lastRoute.current)&&!projectRoute(entry.route)
+  lastRoute.current=entry.route
   if(entry.viewer)return
   if(entry.scroll){
    scrollTo(entry.scroll)
    if(entry.focusId)document.querySelector(`[data-project-id="${CSS.escape(entry.focusId)}"]`)?.focus({preventScroll:true})
-  }else if(projectRoute(entry.route))scrollTo({x:0,y:0})
-  else document.getElementById(entry.route.slice(1))?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+   return
+  }
+  if(projectRoute(entry.route)){scrollTo({x:0,y:0});return}
+  const targetId=entry.route.slice(1)
+  const behavior=fromProject?'instant':scrollBehavior()
+  const scrollTarget=()=>{
+   const target=document.getElementById(targetId)
+   if(!target)return false
+   target.scrollIntoView({behavior})
+   return true
+  }
+  const found=scrollTarget()
+  if(found&&!document.querySelector('.collection-loading')){
+   // Images above can still grow during a smooth scroll; settle on the section once it ends.
+   const settle=()=>{
+    const target=document.getElementById(targetId)
+    if(!target)return
+    const offset=target.getBoundingClientRect().top-(parseFloat(getComputedStyle(target).scrollMarginTop)||0)
+    if(Math.abs(offset)>8)target.scrollIntoView({behavior:'instant'})
+   }
+   const cancel=()=>{window.removeEventListener('scrollend',settle);window.removeEventListener('wheel',cancel);window.removeEventListener('touchstart',cancel);window.removeEventListener('keydown',cancel)}
+   if(behavior==='smooth'&&'onscrollend' in window){
+    window.addEventListener('scrollend',settle,{once:true})
+    window.addEventListener('wheel',cancel,{passive:true,once:true})
+    window.addEventListener('touchstart',cancel,{passive:true,once:true})
+    window.addEventListener('keydown',cancel,{once:true})
+   }
+   return cancel
+  }
+  let observer=null,timer=0
+  const stop=()=>{observer?.disconnect();observer=null;clearTimeout(timer);window.removeEventListener('wheel',stop);window.removeEventListener('touchstart',stop);window.removeEventListener('keydown',stop)}
+  observer=new MutationObserver(()=>{
+   if(scrollTarget()&&!document.querySelector('.collection-loading'))stop()
+  })
+  observer.observe(document.body,{childList:true,subtree:true})
+  window.addEventListener('wheel',stop,{passive:true,once:true})
+  window.addEventListener('touchstart',stop,{passive:true,once:true})
+  window.addEventListener('keydown',stop,{once:true})
+  timer=setTimeout(stop,3000)
+  return stop
  },[entry.key,entry.viewer,entry.route])
 
  const navigate=useCallback((route,focusId)=>{
@@ -94,7 +136,7 @@ export default function usePortfolioNavigation(){
    history.go(active.works.index-active.index);return
   }
   if(route===active.route){
-   if(!projectRoute(route))document.getElementById(route.slice(1))?.scrollIntoView()
+   if(!projectRoute(route))document.getElementById(route.slice(1))?.scrollIntoView({behavior:scrollBehavior()})
    return
   }
   if(focusId){active={...active,focusId};current.current=active;write(active)}

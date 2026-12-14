@@ -24,19 +24,22 @@
 .cinema-nav .brand:hover{border-color:#d8a948;transform:rotate(0deg)}
 .cinema-nav .brand span{display:none}
 .cinema-nav nav{
+ align-items:center;
  gap:38px;
  font:500 11px/1 Manrope,Arial,sans-serif;
  letter-spacing:1.8px;
  text-transform:uppercase;
 }
 .cinema-nav nav a{
+ display:inline-flex;
+ align-items:center;
  padding:12px 0;
  position:relative;
  color:rgba(237,231,220,.84);
  transition:color .25s ease;
 }
-.cinema-nav nav a:first-child{color:#ede7dc}
-.cinema-nav nav a:first-child:after{
+.cinema-nav nav a.active{color:#ede7dc}
+.cinema-nav nav a.active:after{
  content:'';
  position:absolute;
  bottom:3px;
@@ -154,6 +157,7 @@
  box-shadow:0 0 12px rgba(216,169,72,.55);
 }
 
+.cinema-home .cinema-artist-name{font-size:14px;letter-spacing:5px;color:var(--ivory)}
 .cinema-title{
  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;
  font-weight:500;
@@ -732,3 +736,19 @@
  82%{opacity:.62}
  100%{transform:translate3d(58px,-42px,0) rotate(220deg);opacity:0}
 }
+
+/* Slow drifting fog over the hero landscape: two soft layers moving in opposite directions.
+   Transform-only animation (GPU friendly); paused when off screen and for reduced motion. */
+.cinema-fog{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:-2;pointer-events:none;overflow:hidden;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 38%,#000 82%,transparent 100%)}
+.cinema-fog-layer{position:absolute;left:-25%;width:150%;height:100%;background:var(--hero-fog) center/100% 100% no-repeat;mix-blend-mode:screen;will-change:transform}
+.cinema-fog-a{bottom:-6%;opacity:.22;animation:cinema-fog-drift-a 48s ease-in-out infinite alternate}
+.cinema-fog-b{bottom:4%;opacity:.14;transform:scaleX(-1);animation:cinema-fog-drift-b 66s ease-in-out infinite alternate}
+@keyframes cinema-fog-drift-a{from{transform:translate3d(-7%,0,0) scale(1.02)}to{transform:translate3d(7%,-3%,0) scale(1.08)}}
+@keyframes cinema-fog-drift-b{from{transform:scaleX(-1) translate3d(-6%,2%,0)}to{transform:scaleX(-1) translate3d(8%,-2%,0)}}
+.cinema-hero-stage[data-inview=false] .cinema-fog-layer{animation-play-state:paused}
+@media(max-width:768px){.cinema-fog{height:48%}.cinema-fog-a{opacity:.18}.cinema-fog-b{display:none}}
+@media(prefers-reduced-motion:reduce){.cinema-fog-layer{animation:none}}
+
+/* Softer contrast on the textured character image (mobile / fallback view). */
+.cinema-static-art .static-textured{filter:contrast(.93) brightness(1.02) saturate(.97)}

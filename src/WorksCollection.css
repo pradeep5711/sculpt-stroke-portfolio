@@ -162,8 +162,8 @@
 }
 
 @keyframes works-float{
- 0%,100%{transform:translateY(0) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
- 50%{transform:translateY(-8px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -8px}
 }
 
 .works-card{
@@ -265,13 +265,19 @@
 }
 
 .works-flip-btn{
- padding:8px 12px;
+ height:32px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:0 12px;
+ border-radius:0;
  border:1px solid color-mix(in srgb,var(--card-accent,#d8a948) 55%,rgba(232,227,217,.22));
  background:color-mix(in srgb,var(--card-accent,#d8a948) 14%,rgba(14,16,22,.85));
  color:#f2ede4;
  font:600 9px/1 Manrope,Arial,sans-serif;
  letter-spacing:1.5px;
  text-transform:uppercase;
+ white-space:nowrap;
  transition:background-color .25s ease,border-color .25s ease;
 }
 .works-flip-btn:hover{
@@ -280,18 +286,45 @@
 }
 
 .works-direct-link{
+ appearance:none;
+ -webkit-appearance:none;
  width:32px;
  height:32px;
- display:grid;
- place-items:center;
- border:1px solid rgba(232,227,217,.2);
+ padding:0;
+ margin:0;
+ border-radius:0;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ flex-shrink:0;
+ border:1px solid color-mix(in srgb,var(--card-accent,#d8a948) 38%,rgba(232,227,217,.22));
+ background:rgba(14,16,22,.88);
  color:#ede7dc;
  font-size:15px;
- transition:border-color .25s ease,color .25s ease;
+ line-height:1;
+ text-decoration:none;
+ cursor:pointer;
+ transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .15s ease;
+}
+.works-direct-link svg{
+ display:block;
+ flex-shrink:0;
 }
 .works-direct-link:hover{
+ background:color-mix(in srgb,var(--card-accent,#d8a948) 20%,rgba(14,16,22,.96));
  border-color:var(--card-accent,#d8a948);
  color:var(--card-accent,#d8a948);
+}
+.works-direct-link:active{
+ background:color-mix(in srgb,var(--card-accent,#d8a948) 28%,rgba(14,16,22,.98));
+ border-color:var(--card-accent,#d8a948);
+ color:#fff;
+ transform:translateY(1px);
+}
+.works-direct-link:focus-visible,
+.works-flip-btn:focus-visible{
+ outline:2px solid var(--card-accent,#d8a948);
+ outline-offset:2px;
 }
 
 /* CARD BACK */

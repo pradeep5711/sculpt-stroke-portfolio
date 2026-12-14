@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
+import {ArrowUpRight} from 'lucide-react'
 import artworks from './blenderArtworks.js'
 import './BlenderArtworkCarousel.css'
 import {imageAttrs, GRID_SIZES} from './responsiveImage.js'
@@ -52,8 +53,8 @@ export default function BlenderArtworkCarousel({solo=false,grid=false}){
        <div className="works-card-top"><span className="works-card-index">{String(index+1).padStart(2,'0')} / 07</span><span className="works-card-cat">Blender Artwork</span></div>
        <div className="works-card-media works-2d-media"><img src={assetUrl(art.image)} {...imageAttrs(art.image)} alt={art.title} loading={visible?'eager':'lazy'} decoding="async"/></div>
        <div className="works-card-footer"><h3>{art.title}</h3>{center&&<div className="works-front-actions">
-        <button type="button" className="works-flip-btn" onClick={()=>setFlipped(true)}>Details</button>
-        <button type="button" className="works-direct-link" aria-label={`View full ${art.title}`} onClick={event=>open(art,event)}>&#8599;</button>
+        <button type="button" className="works-flip-btn" onClick={event=>{event.stopPropagation();setFlipped(true)}}>Details</button>
+        <button type="button" className="works-direct-link" aria-label={`View full ${art.title}`} onClick={event=>{event.stopPropagation();open(art,event)}}><ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true"/></button>
        </div>}</div>
       </div>
       <div className="works-card-face works-card-back" inert={!center||!flipped}>

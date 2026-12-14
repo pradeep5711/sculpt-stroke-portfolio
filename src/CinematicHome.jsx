@@ -6,6 +6,7 @@ import './CinematicHome.css'
 
 
 const Environment=lazy(()=>import('./HomeEnvironment.jsx'))
+const FOG_URL=assetUrl('/artworks/hero/hero-fog.webp')
 
 class EnvironmentBoundary extends Component{
  state={failed:false}
@@ -115,7 +116,7 @@ export default function CinematicHome(){
  },[mobile])
 
  return <section id="home" className="cinema-home" aria-labelledby="cinema-name" ref={host}>
-  <div className="cinema-hero-stage" ref={heroStage} data-inview={inView}>
+  <div className="cinema-hero-stage" ref={heroStage} data-inview={inView} style={{'--hero-fog':`url("${FOG_URL}")`}}>
    <div className="cinema-world" aria-hidden="true">
     <LandscapeFallback/>
     {(mobile||environmentFailed)&&<div className="cinema-static-art">
@@ -127,22 +128,23 @@ export default function CinematicHome(){
     {mountEnvironment&&!mobile&&!environmentFailed&&<EnvironmentBoundary onError={()=>setEnvironmentFailed(true)}><Suspense fallback={null}><Environment onUnsupported={()=>setEnvironmentFailed(true)}/></Suspense></EnvironmentBoundary>}
    </div>
 
+   <div className="cinema-fog" aria-hidden="true"><span className="cinema-fog-layer cinema-fog-a"/><span className="cinema-fog-layer cinema-fog-b"/></div>
    <div className="cinema-shade" aria-hidden="true"/>
    <div className="cinema-grain" aria-hidden="true"/>
 
    <div className="cinema-topline">
     <span>SCULPT &times; STROKE</span>
-    <span>PRADEEP RAJAN // LIVING WORLD 2026</span>
+    <span>PORTFOLIO // 2026</span>
    </div>
 
    <div className="cinema-hero-grid">
     <div className="cinema-copy">
-     <p className="cinema-eyebrow"><span aria-hidden="true"/>SCULPT &times; STROKE</p>
+     <p className="cinema-eyebrow cinema-artist-name"><span aria-hidden="true"/>Pradeep Rajan</p>
      <h1 id="cinema-name" className="cinema-title">
       <span className="cinema-title-mask"><span className="cinema-title-line cinema-title-purple">FROM IMAGINATION</span></span>
       <span className="cinema-title-mask cinema-title-offset"><span className="cinema-title-line"><span className="cinema-title-purple">TO</span> <em>FORM</em><i>.</i></span></span>
      </h1>
-     <p className="cinema-role">3D Artist <span aria-hidden="true">/</span> Digital Sculptor <span aria-hidden="true">/</span> Character &amp; Creature Design</p>
+     <p className="cinema-role">3D Character Artist <span aria-hidden="true">/</span> Digital Sculptor <span aria-hidden="true">/</span> Creature Design</p>
      <div className="cinema-actions">
       <a className="cinema-explore" href="#works">
        <span>Explore My Work</span>

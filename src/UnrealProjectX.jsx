@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import {Maximize2,Play,Volume2} from 'lucide-react'
+import {ArrowUpRight,Maximize2,Play,Volume2} from 'lucide-react'
 import renders,{projectXVideo} from './projectXRenders.js'
 import './UnrealProjectX.css'
 import {imageAttrs} from './responsiveImage.js'
@@ -167,8 +167,8 @@ export default function UnrealProjectX({solo=false}){
          <div className="works-card-top"><span className="works-card-index">{String(renderIndex+1).padStart(2,'0')} / {totalLabel}</span><span className="works-card-cat">Unreal Engine</span></div>
          <div className="works-card-media works-2d-media"><img src={assetUrl(render.preview)} {...imageAttrs(render.preview)} alt={`Project X — ${render.name}`} loading={visible?'eager':'lazy'} decoding="async"/></div>
          <div className="works-card-footer"><div><h3>Project X</h3><span className="unreal-render-name">{render.name}</span></div>{center&&<div className="works-front-actions">
-          <button type="button" className="works-flip-btn" aria-label={`Flip ${render.name} to render details`} onClick={()=>setFlipped(true)}>Details</button>
-          <button type="button" className="works-direct-link unreal-preview-action" aria-label={`View full artwork ${render.name}`} onClick={event=>open(event,renderIndex)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4 9 15M10 4H4v16h16v-6"/></svg></button>
+          <button type="button" className="works-flip-btn" aria-label={`Flip ${render.name} to render details`} onClick={event=>{event.stopPropagation();setFlipped(true)}}>Details</button>
+          <button type="button" className="works-direct-link" aria-label={`View full artwork ${render.name}`} onClick={event=>{event.stopPropagation();open(event,renderIndex)}}><ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true"/></button>
          </div>}</div>
         </div>
         <div className="works-card-face works-card-back" inert={!center||!flipped}>

@@ -73,9 +73,9 @@ export default function ContactSection(){
 
    <div className="contact-content-col">
     <header className="contact-header-block">
-     <small>03 / MEET THE ARTIST</small>
+     <small>05 // MEET THE ARTIST</small>
      <h2 id="contact-title" className="contact-headline">Hi, I'm Pradeep<span>.</span></h2>
-     <p className="contact-subtitle">3D Artist &amp; Digital Sculptor</p>
+     <p className="contact-subtitle">3D Character Artist &amp; Digital Sculptor</p>
     </header>
 
     <div className="contact-panels">

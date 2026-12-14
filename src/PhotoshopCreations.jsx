@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
+import {ArrowUpRight} from 'lucide-react'
 import photoshopArtworks from './photoshopArtworks.js'
 import './PhotoshopCreations.css'
 import {imageAttrs} from './responsiveImage.js'
@@ -66,8 +67,8 @@ export default function PhotoshopCreations({solo=false,items=photoshopArtworks,h
          <div className="works-card-top"><span className="works-card-index">{String(projectIndex+1).padStart(2,'0')} / {String(projects.length).padStart(2,'0')}</span><span className="works-card-cat">{software}</span></div>
          <div className="works-card-media works-2d-media"><img src={assetUrl(project.preview)} {...imageAttrs(project.preview)} alt={project.name} loading="lazy" decoding="async"/></div>
          <div className="works-card-footer"><div><h3>{project.name}</h3></div>{center&&<div className="works-front-actions">
-          <button type="button" className="works-flip-btn" aria-label={`Flip ${project.name} to artwork details`} onClick={()=>setFlipped(true)}>Details</button>
-          <button type="button" className="works-direct-link photoshop-preview-action" aria-label={`View full artwork ${project.name}`} onClick={event=>open(event,projectIndex)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4 9 15M10 4H4v16h16v-6"/></svg></button>
+          <button type="button" className="works-flip-btn" aria-label={`Flip ${project.name} to artwork details`} onClick={event=>{event.stopPropagation();setFlipped(true)}}>Details</button>
+          <button type="button" className="works-direct-link" aria-label={`View full artwork ${project.name}`} onClick={event=>{event.stopPropagation();open(event,projectIndex)}}><ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true"/></button>
          </div>}</div>
         </div>
         <div className="works-card-face works-card-back" inert={!center||!flipped}>

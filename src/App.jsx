@@ -3,6 +3,7 @@ import {lazy,Suspense} from 'react'
 import {Box} from 'lucide-react'
 import usePortfolioNavigation from './usePortfolioNavigation.js'
 import './App.css'
+import './SectionTheme.css'
 import PortfolioHeader from './PortfolioHeader.jsx'
 import DeferredCollection from './DeferredCollection.jsx'
 import useMobileRendering from './useMobileRendering.js'
@@ -54,7 +55,7 @@ function App(){
  const selected=projects.find(p=>route==='#project/'+p.id||(p.id==='spore-king'&&route==='#project/image-creature'))||legacyProjects.find(p=>route==='#project/'+p.id)
 
  return <main onClick={handleNavigation}>
-  <PortfolioHeader cinematic={!selected&&(route==='#home'||route==='#')} route={route}/>
+  <PortfolioHeader cinematic route={route}/>
 
   {selected?<section className="detail">
    <a className="back" href="#works">&larr; All projects</a>
@@ -94,7 +95,7 @@ function App(){
    <DeferredCollection id="works" title="Works"><WorksCollection projects={projects} filter={filter} setFilter={setFilter} onOpenViewer={openProjectViewer}/></DeferredCollection>
 
    <section id="about" className="section about">
-    <small>02 / ARTIST PROFILE</small>
+    <small>04 // ARTIST PROFILE</small>
     <h2>Beyond the canvas<span>.</span></h2>
     <p>I am a digital artist exploring 3D sculpting, character design and 2D visual art. My focus is creating expressive forms and developing my skills for game art production.</p>
     <BeyondCanvasSkills/>

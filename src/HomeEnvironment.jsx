@@ -105,7 +105,7 @@ const KAIRO_VERTEX_SHADER=`
 
 const KAIRO_FRAGMENT_SHADER=`
  uniform sampler2D uMap;
- uniform float uTime,uPhase,uReady,uBrightness,uEyeGlow,uCoolTint;
+ uniform float uTime,uPhase,uReady,uBrightness,uEyeGlow,uCoolTint,uSoften;
  uniform vec3 uDepthMist;
  varying vec2 vUv;
  ${NOISE_GLSL}
@@ -126,6 +126,11 @@ const KAIRO_FRAGMENT_SHADER=`
   // Preserve original image clarity and costume detail with restored exposure
   vec3 baseCol=tex.rgb*uBrightness;
   baseCol=mix(baseCol,uDepthMist,uCoolTint);
+
+  // Gentle contrast softening: lift crushed shadows and ease bright highlights (textured Kairo only)
+  vec3 softened=vec3(0.05,0.055,0.07)+baseCol*0.86;
+  softened=softened/(1.0+softened*0.12);
+  baseCol=mix(baseCol,softened,uSoften);
 
   // Subtle pulsing crimson eye glow in skull sockets (active on textured Kairo)
   if(uEyeGlow>0.01){
@@ -391,8 +396,8 @@ export default function HomeEnvironment({onUnsupported}){
 
      float period=22.0;
      float cycle=mod(uTime*aSpeed+aSeed*period,period);
-     float active=smoothstep(0.0,1.4,cycle)*(1.0-smoothstep(8.4,10.2,cycle));
-     vVis=active;
+     float crowVisible=smoothstep(0.0,1.4,cycle)*(1.0-smoothstep(8.4,10.2,cycle));
+     vVis=crowVisible;
 
      float flightT=cycle/10.2;
      float px=mix(-18.0,22.0,flightT)+sin(uTime*0.7+aSeed*6.0)*0.5;
@@ -464,6 +469,7 @@ export default function HomeEnvironment({onUnsupported}){
    uPhase:{value:0.0},
    uReady:{value:0},
    uBrightness:{value:0.96},
+   uSoften:{value:0.42},
    uEyeGlow:{value:0.55},
    uCoolTint:{value:0.0},
    uDepthMist:{value:depthMist}

@@ -5,16 +5,17 @@
 .photoshop-creations .photoshop-project-details{margin:18px 0 28px;display:grid;gap:16px}
 .photoshop-creations .photoshop-project-details dt{font:9px/1.6 'Space Mono',monospace;letter-spacing:1px;color:#c7b38a;text-transform:uppercase}
 .photoshop-creations .photoshop-project-details dd{margin:5px 0 0;font-size:13px;color:#d8d5cc;line-height:1.6}
-.photoshop-creations .photoshop-card-float,.photoshop-creations .photoshop-card-tilt,.photoshop-creations .photoshop-card-flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-.photoshop-creations .photoshop-card-float{perspective:1400px;animation:photoshop-card-float 6.5s ease-in-out infinite}
-.photoshop-creations .photoshop-card-tilt{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .18s ease-out}
-.photoshop-creations .works-card.photoshop-card-flipper{animation:none!important;transform:rotateY(0deg);transition:transform .72s cubic-bezier(.22,1,.36,1)}
+.photoshop-creations .photoshop-card-float,.photoshop-creations .photoshop-card-tilt,.photoshop-creations .photoshop-card-flipper{position:relative;width:100%;height:100%}
+.photoshop-creations .photoshop-card-float{animation:photoshop-card-float 6.5s ease-in-out infinite}
+.photoshop-creations .works-slot-center:hover .photoshop-card-float{animation-play-state:paused}
+.photoshop-creations .photoshop-card-tilt{perspective:1400px;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .18s ease-out}
+.photoshop-creations .works-card.photoshop-card-flipper{animation:none!important;transform-style:preserve-3d;transform:rotateY(0deg);transition:transform .72s cubic-bezier(.22,1,.36,1)}
 .photoshop-creations .works-card.photoshop-card-flipper.is-flipped{transform:rotateY(180deg)!important}
 .photoshop-creations .photoshop-card-flipper>.works-card-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .photoshop-creations .photoshop-card-flipper>.works-card-front{transform:rotateY(0deg)}
 .photoshop-creations .photoshop-card-flipper>.works-card-back{transform:rotateY(180deg)}
 .works-sanctum[data-inview=false] .photoshop-creations .photoshop-card-float{animation-play-state:paused}
-@keyframes photoshop-card-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes photoshop-card-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
 .photoshop-creations.has-reveal .works-2d-head,.photoshop-creations.has-reveal .works-carousel-shell{opacity:0;translate:0 24px;transition:opacity .8s ease,translate .8s ease}
 .photoshop-creations.has-reveal.is-visible .works-2d-head,.photoshop-creations.has-reveal.is-visible .works-carousel-shell{opacity:1;translate:0 0}
 .photoshop-render-lightbox{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;border:0;background:#0b0d10;touch-action:pan-y}
@@ -28,9 +29,6 @@
 
 .photoshop-creations .works-carousel-shell{touch-action:pan-y}
 .photoshop-creations .photoshop-render-name{display:block;margin-top:7px;font:10px/1.3 'Space Mono',monospace;color:#c7b38a;letter-spacing:1px}
-.photoshop-creations .photoshop-preview-action{appearance:none;background:#141820;color:#eee7d8;border:1px solid #c7b38a70;padding:7px;flex:0 0 32px}
-.photoshop-creations .photoshop-preview-action:hover{background:#292b2d;color:#fff;border-color:#c7b38a}
-.photoshop-creations .photoshop-preview-action svg{display:block;flex-shrink:0}
 .photoshop-creations .works-btn-3d{appearance:none;background:#191e26;color:#eee7d8;border:1px solid #c7b38a80}
 .photoshop-creations .works-btn-3d:hover{background:#34332f;color:#fff}
 @media(prefers-reduced-motion:reduce){.photoshop-creations .works-card.photoshop-card-flipper,.photoshop-creations .works-card-slot{transition:none!important}}

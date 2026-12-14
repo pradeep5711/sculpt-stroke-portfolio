@@ -13,7 +13,7 @@
  width:min(400px,100%);
  padding:26px 28px;
  border:1px solid #353652;
- border-radius:6px;
+ border-radius:0;
  background:rgba(18,19,30,.96);
  box-shadow:0 20px 50px rgba(0,0,0,.55);
  text-align:center;

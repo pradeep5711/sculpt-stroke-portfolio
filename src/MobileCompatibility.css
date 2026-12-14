@@ -11,11 +11,14 @@
  html,body{overflow-x:clip}
  main{min-width:0;overflow-wrap:break-word}
  .navbar .mobile-nav-toggle{display:block;min-width:64px;min-height:44px;background:#14151b;color:#d8d5cc;border:1px solid #748a9b66;padding:10px 16px}
- .navbar nav{display:none!important;position:absolute;top:100%;left:0;right:0;padding:12px 6%;background:#0b0d10;box-shadow:0 15px 24px #0008;flex-direction:column;gap:0}
+ .navbar nav{display:none!important;position:absolute;top:100%;left:0;right:0;padding:12px 6%;background:#0b0d10;box-shadow:0 15px 24px #0008;flex-direction:column;align-items:stretch;gap:0}
  .navbar nav.mobile-open{display:flex!important}
- .navbar nav a{display:block;min-height:48px;padding:14px 8px}
+ .navbar nav a{display:flex;align-items:center;min-height:48px;padding:14px 8px}
+ .cinema-nav nav a.active:after{left:8px;bottom:8px}
  .navbar .nav-contact{display:none}
  button,.works-control,.viewer-close,.viewer-reset{min-height:44px;min-width:44px}
+ .works-front-actions .works-flip-btn{min-height:44px;height:44px}
+ .works-front-actions .works-direct-link{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px}
  .cinema-hero-stage{min-height:100svh;min-height:100dvh}
  .cinema-static-art img{height:64%;bottom:25%;}
  .cinema-static-art .static-textured{left:-7%}

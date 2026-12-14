@@ -10,7 +10,7 @@
 .beyond-skills .beyond-skill-card h3{font-size:19px;line-height:1.4;letter-spacing:-.4px;color:var(--skill-ivory);font-weight:500;margin:0 0 24px;max-width:280px}
 .beyond-skills ul{list-style:none;padding:0;margin:0;display:grid;gap:15px}
 .beyond-skills li{display:flex;align-items:center;gap:12px;color:#c0bdb5;font-size:13px;line-height:1.5;min-width:0}
-.beyond-skills .beyond-software-mark{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid #bfa16b3d;background:#0b0d10;color:var(--skill-ivory);font:600 14px Arial,sans-serif;border-radius:4px}
+.beyond-skills .beyond-software-mark{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid #bfa16b3d;background:#0b0d10;color:var(--skill-ivory);font:600 14px Arial,sans-serif;border-radius:0}
 .beyond-skills .beyond-art-icon{flex:0 0 30px;color:var(--skill-gold)}
 @keyframes beyond-skill-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(max-width:1050px){.beyond-skills{grid-template-columns:repeat(2,minmax(0,1fr))}.beyond-skills .beyond-skill-reveal,.beyond-skills .beyond-skill-reveal:nth-child(n+4){grid-column:auto}.beyond-skills .beyond-skill-reveal:last-child{grid-column:1/-1}}

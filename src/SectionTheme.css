@@ -1,0 +1,51 @@
+/* Brings About, Achievements and Contact into the same gold/serif identity as Home and Works.
+   Scoped overrides only: remove the import in App.jsx to restore the previous look. */
+#about,.achievements,#contact{--theme-gold:#d8a948;--theme-gold-soft:#c7b38a;--theme-ivory:#ede7dc;--theme-crimson:#a62c35;--theme-line:rgba(199,179,138,.18)}
+
+#about>small,#contact .contact-header-block>small,section.achievements .achievement-kicker{font:500 10px/1.4 'Space Mono',monospace;letter-spacing:2.6px;color:var(--theme-gold);text-transform:uppercase}
+
+#about>h2,#contact .contact-header-block .contact-headline,section.achievements .achievement-heading h2{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.03em;color:var(--theme-ivory)}
+#about>h2{font-size:clamp(44px,5.6vw,84px);line-height:.96;margin:14px 0 18px}
+#about>h2 span,#contact .contact-headline span,section.achievements .achievement-heading h2 span{color:var(--theme-crimson)}
+#about>p{font:400 16px/1.75 Manrope,Arial,sans-serif;color:rgba(232,227,217,.74)}
+#about .resume{border-color:var(--theme-line);background:linear-gradient(145deg,#252b3380,#101216ed 75%)}
+#about .resume h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px;color:var(--theme-ivory)}
+
+#contact .contact-subtitle{font-family:Manrope,Arial,sans-serif;color:var(--theme-gold-soft);letter-spacing:.02em}
+#contact .contact-panel{border-color:var(--theme-line);background:linear-gradient(145deg,#252b3380,#101216ed 75%)}
+#contact .contact-panel:before{background:var(--theme-gold);opacity:.65}
+#contact .contact-panel:hover{border-color:rgba(199,179,138,.42)}
+#contact .contact-panel-kicker{color:var(--theme-gold)}
+#contact .contact-sublabel{color:rgba(199,179,138,.75)}
+#contact .contact-about-copy,#contact .contact-lead{color:rgba(232,227,217,.76)}
+#contact .contact-touch-heading{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px;color:var(--theme-ivory)}
+#contact .contact-focus-list li,#contact .contact-tool-list li{border-color:rgba(199,179,138,.3);background:rgba(199,179,138,.07);color:#e9e3d5}
+#contact .contact-hobby-chip{border-color:rgba(199,179,138,.26);background:rgba(37,43,51,.4);color:#e9e3d5}
+#contact .contact-hobby-chip svg{color:var(--theme-gold)}
+#contact .contact-hobby-chip:hover{border-color:rgba(216,169,72,.6);background:rgba(165,134,77,.13)}
+#contact .contact-touch-panel{border-color:rgba(199,179,138,.24)}
+#contact .contact-email-link{border-color:rgba(199,179,138,.42);background:rgba(37,43,51,.38);color:#e9e3d5}
+#contact .contact-email-link svg{color:var(--theme-gold)}
+#contact .contact-email-link:hover{border-color:var(--theme-gold);background:rgba(165,134,77,.13);color:#fff2d5;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+#contact .contact-email-link:focus-visible{outline-color:var(--theme-gold)}
+#contact .contact-portrait-frame{border-color:rgba(199,179,138,.3);background:linear-gradient(160deg,#1b1f26eb,#0b0d10f5)}
+#contact .contact-portrait-frame:before{background:var(--theme-gold);opacity:.7;height:1px}
+#contact .contact-portrait-glow{background:radial-gradient(circle at 30% 30%,rgba(216,169,72,.12),transparent 52%),radial-gradient(circle at 80% 40%,rgba(166,44,53,.12),transparent 52%)}
+#contact .contact-status-dot{background:var(--theme-gold);box-shadow:0 0 10px rgba(216,169,72,.6)}
+
+/* Works filters: one quiet tab row (same gold underline as the main menu) instead of three rows of boxes. */
+.works-sanctum .works-toolbar{justify-content:space-between;gap:18px;border-bottom:1px solid rgba(232,227,217,.1)}
+.works-sanctum .works-filters{flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.works-sanctum .works-filters::-webkit-scrollbar{display:none}
+.works-sanctum .works-filters button{position:relative;flex:0 0 auto;padding:14px 14px 15px;border:0;background:transparent;color:rgba(232,227,217,.62)}
+.works-sanctum .works-filters button:first-child{padding-left:0}
+.works-sanctum .works-filters button:after{content:'';position:absolute;left:14px;bottom:0;width:0;height:1.5px;background:var(--works-accent,#d8a948);transition:width .25s ease}
+.works-sanctum .works-filters button:first-child:after{left:0}
+.works-sanctum .works-filters button:hover{color:#fff;border:0}
+.works-sanctum .works-filters button.active{background:transparent;color:#fff}
+.works-sanctum .works-filters button.active:after{width:16px}
+.works-sanctum .works-view-toggle{margin-bottom:8px}
+@media(max-width:768px){.works-sanctum .works-toolbar{flex-direction:column;align-items:stretch;gap:10px;min-width:0;max-width:100%}.works-sanctum .works-filters{width:100%;min-width:0}.works-sanctum .works-filters button{min-height:44px}.works-sanctum .works-view-toggle{align-self:flex-start;min-height:44px}}
+
+/* Mobile menu button: match the nav typography. */
+@media(max-width:768px){.cinema-nav.navbar .mobile-nav-toggle{font:600 10px/1 Manrope,Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;background:rgba(16,18,24,.75);color:#ede7dc;border-color:rgba(199,179,138,.4)}}

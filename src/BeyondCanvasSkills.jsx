@@ -3,9 +3,9 @@ import {PenTool,Clapperboard,Box,Palette,Camera} from 'lucide-react'
 import './BeyondCanvasSkills.css'
 
 const disciplines=[
+ {title:'3D Modeling & Digital Sculpting',icon:Box,skills:[['ZBrush','Z'],['Autodesk Maya','M'],['Adobe Substance 3D Painter','Pt'],['Blender','Bl'],['Nomad Sculpt','N'],['Unreal Engine','UE'],['Adobe Substance 3D Stager','Sg']]},
  {title:'Graphic Design & Publishing',icon:PenTool,skills:[['Adobe Photoshop','Ps'],['Adobe Illustrator','Ai'],['Adobe InDesign','Id']]},
  {title:'Animation & Video Production',icon:Clapperboard,skills:[['Adobe Animate CC','An'],['Adobe Premiere Pro','Pr'],['Adobe After Effects','Ae']]},
- {title:'3D Modeling & Digital Sculpting',icon:Box,skills:[['Autodesk Maya','M'],['ZBrush','Z'],['Blender','Bl'],['Nomad Sculpt','N'],['Adobe Substance 3D Painter','Pt'],['Adobe Substance 3D Stager','Sg'],['Unreal Engine','UE']]},
  {title:'Traditional & Digital Art',icon:Palette,skills:[['Digital Drawing'],['Painting'],['Wall Painting']]},
  {title:'Filmmaking & Cinematography',icon:Camera,skills:[['Short Filmmaking'],['Cinematography'],['Camera Handling']]},
 ]
