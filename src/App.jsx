@@ -1,4 +1,3 @@
-import ResumeLink from './ResumeLink.jsx'
 import {lazy,Suspense} from 'react'
 import {Box} from 'lucide-react'
 import usePortfolioNavigation from './usePortfolioNavigation.js'
@@ -99,10 +98,6 @@ function App(){
     <h2>Beyond the canvas<span>.</span></h2>
     <p>I am a digital artist exploring 3D sculpting, character design and 2D visual art. My focus is creating expressive forms and developing my skills for game art production.</p>
     <BeyondCanvasSkills/>
-    <div className="resume">
-     <h3>Resume</h3>
-     <ResumeLink variant="primary"/>
-    </div>
    </section>
 
    <Achievements/>
